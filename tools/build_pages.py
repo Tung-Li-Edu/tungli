@@ -43,7 +43,7 @@ ORG = {
 # ---------------------------------------------------------------- 課程頁
 COURSES = [
     dict(
-        slug="weige", name="薇閣專班", en="WEGO",
+        slug="wego", name="薇閣專班", en="WEGO",
         color="#C8643B,#D9824F",
         title="薇閣專班｜內湖東立文理補習班・薇閣國中高中段考複習",
         desc="東立薇閣專班：給薇閣國中、高中學生，進度跟著學校走，照薇閣段考出題方式複習。國中數學、理化、社會，高中數學、物理、化學，九年級直升與段考考前衝刺班。",
@@ -66,7 +66,7 @@ COURSES = [
             ]),
         ],
         audience="薇閣國中、高中學生（達人、東山、華興另有專班）",
-        related=["weige-exam-tips"],
+        related=["wego-exam-tips"],
     ),
     dict(
         slug="private-school", name="小六升私中課程", en="PRIVATE SCHOOL PREP",
@@ -105,7 +105,7 @@ COURSES = [
             ]),
         ],
         audience="國中、高中學生",
-        related=["weige-exam-tips"],
+        related=["wego-exam-tips"],
     ),
     dict(
         slug="winter-camp", name="2027 小六升私中寒假特訓班", en="WINTER CAMP",
@@ -136,7 +136,7 @@ COURSES = [
 # ---------------------------------------------------------------- 文章頁
 ARTICLES = [
     dict(
-        slug="weige-exam-tips", cat="薇閣專班", date="2026-11-18",
+        slug="wego-exam-tips", cat="薇閣專班", date="2026-11-18",
         title="薇閣段考怎麼準備？給國中家長的 5 個提醒",
         desc="從國小升上薇閣國中，段考節奏完全不同。東立陪伴薇閣學生多年，整理出家長最需要知道的五個段考準備提醒。",
         body="""
@@ -153,7 +153,7 @@ ARTICLES = [
 <p>國中生最重要的是規律作息。與其考前熬夜，不如平常固定時間讀書。東立的<a href="../night-study.html">匡衡計畫夜自習</a>在每週二到四晚上開放，讓孩子有一個安靜、固定的讀書時段。</p>
 <p>段考成績有起伏是正常的，重要的是每一次都知道自己下一步要加強哪裡。如果孩子剛升上薇閣、還在適應，歡迎帶孩子來試聽，我們會先了解孩子的狀況再給建議。</p>
 """,
-        related=["weige"],
+        related=["wego"],
     ),
     dict(
         slug="private-school-math", cat="升私中", date="2026-11-18",
@@ -200,7 +200,7 @@ ARTICLES = [
 <p>卡片上也有「上週」「上上週」的按鈕，可以往回查看。孩子請假時，聯絡本會附上補課連結，在家就能把進度補上。</p>
 <p>有任何使用上的問題，直接在 LINE 留言給我們，主任會回覆您。</p>
 """,
-        related=["weige"],
+        related=["wego"],
     ),
 ]
 
@@ -377,6 +377,11 @@ def build():
         ]
         open(path, "w", encoding="utf-8").write(page(path, a["title"] + "｜東立文理補習班", a["desc"], body, ld, "article"))
         urls.append((path, "monthly", "0.7"))
+    for old, new in [("weige.html", "wego.html"), ("articles/weige-exam-tips.html", "articles/wego-exam-tips.html")]:
+        open(old, "w", encoding="utf-8").write(
+            f'<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="UTF-8"><meta name="robots" content="noindex">'
+            f'<link rel="canonical" href="{SITE}{new}"><meta http-equiv="refresh" content="0; url={SITE}{new}">'
+            f'<title>東立文理補習班</title></head><body><a href="{SITE}{new}">前往新網址</a></body></html>')
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>\n" for u, f, p in urls)
     sm += "</urlset>\n"
