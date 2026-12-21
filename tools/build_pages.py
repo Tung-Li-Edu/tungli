@@ -14,6 +14,7 @@ TEL = "02-2627-1757"
 TEL_URI = "tel:0226271757"
 FB = "https://www.facebook.com/ToriLiberalArts/"
 ADDRESS = "臺北市內湖區文德路240號2樓"
+PLACE = "霸味薑母鴨內湖旗艦店樓上・捷運文德站約 450 公尺・內湖國中約 290 公尺"
 TODAY = datetime.date.today().isoformat()
 
 ORG = {
@@ -24,7 +25,7 @@ ORG = {
     "url": SITE,
     "logo": SITE + "assets/logo-big.png",
     "image": SITE + "assets/logo-big.png",
-    "description": "內湖文德路的補習班，2014 年立案。薇閣專班、小六升私中課程、匡衡計畫夜自習、家教班。",
+    "description": "內湖文德路的補習班（霸味薑母鴨內湖旗艦店樓上，近捷運文德站），2014 年立案。薇閣專班、小六升私中課程、匡衡計畫夜自習、家教班。",
     "telephone": "+886-2-2627-1757",
     "email": "th26271757@gmail.com",
     "foundingDate": "2014",
@@ -329,7 +330,7 @@ def page(path, title, desc, body, jsonld, og_type="website"):
 </div>
 <footer><div class="wrap">
   <img src="{root}assets/logo-mark.png" alt="東立文理" style="width:56px">
-  <div><b>東立文理短期補習班</b>　北市補習班證字第 7291 號<br>{ADDRESS}　電話 <a href="{TEL_URI}">{TEL}</a>　<a href="{LINE}">LINE 官方帳號</a>　<a href="{FB}">Facebook</a></div>
+  <div><b>東立文理短期補習班</b>　北市補習班證字第 7291 號<br>{ADDRESS}（{PLACE}）<br>　電話 <a href="{TEL_URI}">{TEL}</a>　<a href="{LINE}">LINE 官方帳號</a>　<a href="{FB}">Facebook</a></div>
 </div></footer>
 {FABS.replace('{root}', root)}
 </body>
@@ -370,6 +371,7 @@ def build():
             else:
                 inner = "".join(f"<p>{x}</p>" for x in items)
             secs += f"<section><h2>{h}</h2>{inner}</section>\n"
+        secs += f'<section><h2>上課地點</h2><p>{ADDRESS}（霸味薑母鴨內湖旗艦店樓上）</p><ul><li>捷運文湖線文德站：約 450 公尺</li><li>內湖國中：約 290 公尺</li></ul><p class="meta"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ0X_N7lmrQjQRIAj0uYxi5Dg" style="color:var(--terra);text-decoration:underline">在 Google 地圖開啟 →</a></p></section>\n'
         secs += f'<section><h2>招收對象與上課時間</h2><p class="meta"><b>招收：</b>{c["audience"]}<br><b>上課時間、費用：</b>歡迎<a href="{LINE}" style="color:var(--terra);text-decoration:underline">加入東立 LINE 官方帳號</a>詢問，或來電 {TEL}</p></section>'
         a, b = c["color"].split(",")
         body = f"""<div class="crumb"><a href="{{root}}index.html">首頁</a> › <a href="{{root}}index.html#courses">課程介紹</a> › {c['name']}</div>
