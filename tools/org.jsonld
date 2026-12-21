@@ -1,0 +1,33 @@
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "EducationalOrganization",
+  "LocalBusiness"
+ ],
+ "@id": "https://tung-li-edu.github.io/tungli/#org",
+ "name": "東立文理短期補習班",
+ "alternateName": [
+  "東立文理補習班",
+  "東立補習班"
+ ],
+ "url": "https://tung-li-edu.github.io/tungli/",
+ "logo": "https://tung-li-edu.github.io/tungli/assets/logo-big.png",
+ "image": "https://tung-li-edu.github.io/tungli/assets/logo-big.png",
+ "description": "內湖文德路的補習班，2014 年立案。薇閣專班、小六升私中課程、匡衡計畫夜自習、家教班。",
+ "telephone": "+886-2-2627-1757",
+ "email": "th26271757@gmail.com",
+ "foundingDate": "2014",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "文德路240號2樓",
+  "addressLocality": "內湖區",
+  "addressRegion": "臺北市",
+  "postalCode": "114",
+  "addressCountry": "TW"
+ },
+ "areaServed": "臺北市內湖區",
+ "sameAs": [
+  "https://www.facebook.com/ToriLiberalArts/",
+  "https://lin.ee/MQ1MJJx"
+ ]
+}
