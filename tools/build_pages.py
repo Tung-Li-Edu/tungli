@@ -46,6 +46,11 @@ ORG = {
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:30", "closes": "19:30"},
     ],
     "sameAs": [FB, LINE],
+    "employee": [
+        {"@type": "Person", "name": "姜主任", "jobTitle": "數學主任", "alumniOf": "國立臺灣師範大學（數學碩士）"},
+        {"@type": "Person", "name": "胡主任", "jobTitle": "數學主任", "alumniOf": "國立成功大學（數學碩士）"},
+        {"@type": "Person", "name": "Rich 主任", "jobTitle": "社會科主任", "alumniOf": "國立政治大學"},
+    ],
 }
 
 # ---------------------------------------------------------------- 課程頁
@@ -66,6 +71,11 @@ COURSES = [
             ]),
             ("段考考前衝刺班", "p", [
                 "每次薇閣段考前開課，重點放在社會科：考前把重點統整成筆記講義，用薇閣歷屆試題實戰演練，課後在專屬群組解題。社會科拿穩了，校排就有進步空間。",
+            ]),
+            ("主任團隊", "ul", [
+                "<b>姜主任</b>（數學）國立臺灣師範大學數學碩士：「把數學教簡單，讓學生不害怕數學！」",
+                "<b>胡主任</b>（數學）國立成功大學數學碩士：「我是東立最資深的數學老師，大學微積分也難不倒我！」",
+                "<b>Rich 主任</b>（社會）國立政治大學學士：「文科是我的強項，給我六小時，幫你拿到段考社會科 300 分！」",
             ]),
             ("115-1 薇閣第一次段考成果", "p", [
                 "這次段考，東立有 <b>13 位同學擠進薇閣校排前 100 名</b>，其中九年級 <b>3 位校排前 10</b>：李○庭校排第 1 名、蕭○甯第 4 名、王○程第 8 名。",
@@ -330,7 +340,7 @@ def page(path, title, desc, body, jsonld, og_type="website"):
 </div>
 <footer><div class="wrap">
   <img src="{root}assets/logo-mark.png" alt="東立文理" style="width:56px">
-  <div><b>東立文理短期補習班</b>　北市補習班證字第 7291 號<br>{ADDRESS}（{PLACE}）<br>　電話 <a href="{TEL_URI}">{TEL}</a>　<a href="{LINE}">LINE 官方帳號</a>　<a href="{FB}">Facebook</a></div>
+  <div><b>臺北市私立東立文理短期補習班</b>　北市補習班證字第 7291 號・北市教終字第10336478900號<br>{ADDRESS}（{PLACE}）<br>　電話 <a href="{TEL_URI}">{TEL}</a>　<a href="{LINE}">LINE 官方帳號</a>　<a href="{FB}">Facebook</a></div>
 </div></footer>
 {FABS.replace('{root}', root)}
 </body>

@@ -59,5 +59,25 @@
  "sameAs": [
   "https://www.facebook.com/ToriLiberalArts/",
   "https://lin.ee/MQ1MJJx"
+ ],
+ "employee": [
+  {
+   "@type": "Person",
+   "name": "姜主任",
+   "jobTitle": "數學主任",
+   "alumniOf": "國立臺灣師範大學（數學碩士）"
+  },
+  {
+   "@type": "Person",
+   "name": "胡主任",
+   "jobTitle": "數學主任",
+   "alumniOf": "國立成功大學（數學碩士）"
+  },
+  {
+   "@type": "Person",
+   "name": "Rich 主任",
+   "jobTitle": "社會科主任",
+   "alumniOf": "國立政治大學"
+  }
  ]
 }
