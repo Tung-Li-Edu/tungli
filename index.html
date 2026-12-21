@@ -273,9 +273,53 @@ footer{background:var(--ink);color:#CDBBA6;padding:40px 0;font-size:14px}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:#fff;font-family:"Noto Serif TC",serif;font-size:17px}
 
-.float-cta{position:fixed;right:20px;bottom:20px;z-index:60;box-shadow:0 10px 30px -8px rgba(168,78,42,.6)}
+/* floating buttons */
+.fabs{position:fixed;right:18px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:12px}
+.fab{position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(60,40,20,.45);transition:transform .2s}
+.fab:hover{transform:scale(1.08)}
+.fab-tel{background:var(--terra)}
+.fab-line{background:#06C755;color:#fff;font-size:13px;letter-spacing:.02em}
+.fab-book{background:var(--sage)}
+.fab-top{background:var(--honey);opacity:0;pointer-events:none;transition:opacity .25s,transform .2s}
+.fab-top.show{opacity:1;pointer-events:auto}
+.fab-tip{position:absolute;right:66px;top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font-size:13px;padding:5px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+.fab:hover .fab-tip{opacity:1}
+/* news */
+.news{padding:10px 0 70px}
+.news-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.news-head .tag{color:var(--terra);font-weight:700;letter-spacing:.2em;font-size:13px}
+.news-head h2{font-size:28px}
+.news-head a{margin-left:auto;color:var(--terra);font-size:14px;font-weight:500}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ncard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column}
+.ncard.hot{border:2px solid var(--terra)}
+.ncard .nk{font-size:12px;color:var(--terra);font-weight:700;letter-spacing:.06em}
+.ncard h3{font-family:"Noto Serif TC",serif;font-size:20px;line-height:1.45;margin:6px 0 8px}
+.ncard p{font-size:14px;color:var(--ink2);flex:1}
+.ncard .nmeta{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:12px}
+.nbtn{margin-top:14px;align-self:flex-start;background:var(--terra);color:#fff;padding:8px 18px;border-radius:999px;font-size:14px;font-weight:500}
+.nbtn:hover{background:var(--terra-d)}
+/* videos */
+.vhead{margin:56px 0 20px;text-align:center}
+.vhead h3{font-size:24px}
+.vhead p{color:var(--ink2);margin-top:6px}
+.vids{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.vcard{background:var(--cream);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.25s}
+.vcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(120,70,30,.4)}
+.vthumb{position:relative;aspect-ratio:16/9;background:#2B2B2B}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vplay{position:absolute;inset:0;margin:auto;width:48px;height:34px;border-radius:10px;background:rgba(220,30,30,.9);color:#fff;display:grid;place-items:center;font-size:16px}
+.vb{padding:14px 16px 18px}
+.vb .cat{font-size:12px;color:var(--terra);font-weight:700;letter-spacing:.1em}
+.vb h4{font-family:"Noto Serif TC",serif;font-size:16px;line-height:1.5;margin-top:4px}
+
 
 @media (max-width:900px){
+  .news-grid{grid-template-columns:1fr}
+  .vids{grid-template-columns:1fr 1fr}
+  .fabs{right:12px;bottom:14px;gap:10px}
+  .fab{width:48px;height:48px}
+  .fab-tip{display:none}
   .uni{grid-template-columns:1fr;padding:20px}
   .unis{grid-template-columns:1fr}
   .rboard{grid-template-columns:1fr}
@@ -343,6 +387,36 @@ footer b{color:#fff;font-family:"Noto Serif TC",serif;font-size:17px}
     <figure class="photo"><img src="photos/classroom.jpg" alt="東立的教室" onerror="var w=this.closest('[data-photo]');if(w)w.classList.add('solo');this.parentNode.remove()"></figure>
   </div>
 </div>
+
+<!-- NEWS -->
+<section id="news" class="news">
+  <div class="wrap">
+    <div class="news-head"><span class="tag">LATEST</span><h2 class="serif">最新消息</h2><a href="https://www.facebook.com/ToriLiberalArts/" target="_blank" rel="noopener">更多消息看東立 Facebook →</a></div>
+    <div class="news-grid">
+      <div class="ncard hot">
+        <div class="nk">🔥 寒假招生中・報名至 1/11</div>
+        <h3>2027 小六升私中寒假特訓班</h3>
+        <p>連續七天，每天上午、下午寫國文、數學、英文的考題，寫完馬上檢討，最後整理當天重點。考上私中，東立發獎學金 3,000 元。</p>
+        <div class="nmeta">1/21～1/22、1/25～1/29　每日 09:00～17:40<br>對象：應屆小六生</div>
+        <a class="nbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSej-vOYOuNZxLAqrzFaDcNrzPL8DHtXWbiAmlRHBBDe71Vang/viewform" target="_blank" rel="noopener">線上報名 →</a>
+      </div>
+      <div class="ncard">
+        <div class="nk">📝 開放報名</div>
+        <h3>2027 小六升私中模擬測驗</h3>
+        <p>照私中入學考的題型、難度和作答時間出題，考完當天就檢討。每位孩子都會拿到一份個人成績報告書，看得到落點和要加強的地方。</p>
+        <div class="nmeta">每場 09:00～15:10（含試題檢討）・東立班本部<br>班外生單場 800 元（含午餐），班內生享優惠</div>
+        <a class="nbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSe_qRnm0HZxAqlso53f_8_dDIMndorYyT7uPTn81Tor82DVdQ/viewform" target="_blank" rel="noopener">線上報名 →</a>
+      </div>
+      <div class="ncard">
+        <div class="nk">🤝 東立 × 尚啓文理・北投上課</div>
+        <h3>115-1 薇閣第三次段考 考前衝刺班</h3>
+        <p>和北投的尚啓文理合開，放學就能到，不用跑內湖。快速整理社會科必考觀念和常見題型。</p>
+        <div class="nmeta">國八社會 12/25（五）18:00～21:00<br>國七社會 1/8（五）18:00～21:00<br>北投區中和街 39 號 2 樓・(02) 2891-8039</div>
+        <a class="nbtn" href="https://lin.ee/MQ1MJJx" target="_blank" rel="noopener">LINE 詢問報名 →</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ABOUT -->
 <section id="about-us" class="alt">
@@ -423,12 +497,12 @@ footer b{color:#fff;font-family:"Noto Serif TC",serif;font-size:17px}
           <h3 class="serif">小六升私中課程</h3>
         </div>
         <div class="course-body">
-          <p>小五、小六準備考私中，像是薇閣、延平、達人、東山、華興的入學考。</p>
+          <p>小五、小六準備考私中，像是薇閣、延平、達人、東山、華興的入學考。一週上課兩次。</p>
           <ul>
-            <li>整理小五、小六的數學觀念</li>
-            <li>練私中入學考的題型</li>
-            <li>練習看出題目從哪裡下手，不只是大量寫題</li>
-            <li>考前有模擬考</li>
+            <li>數學：整理常考題型，練習看出題目從哪裡下手</li>
+            <li>國文：加強閱讀理解和國學常識</li>
+            <li>英文：私中常考的單字、文法</li>
+            <li>升私中模擬測驗，附個人成績報告書</li>
             <li>寒假七天私中特訓班（國／數／英）</li>
           </ul>
           <div class="course-meta">招收：小五、小六<br>上課時間：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號獲取更多資訊</a></div>
@@ -456,7 +530,7 @@ footer b{color:#fff;font-family:"Noto Serif TC",serif;font-size:17px}
           <div style="font-size:12px;color:var(--terra);font-weight:700;letter-spacing:.1em">🔥 招生中</div>
           <h3 class="serif" style="font-size:21px;margin-bottom:6px">2027 小六升私中寒假特訓班</h3>
           <p>一共七天。每天上午、下午寫國文、數學、英文的考題，寫完馬上檢討，最後把當天的重點整理一次。考上私中的同學，東立發獎學金 3,000 元。</p>
-          <div class="course-meta">1/21～1/22、1/25～1/29　每日 09:00～17:40<br>對象：應屆小六生　報名至 1/11</div>
+          <div class="course-meta">1/21～1/22、1/25～1/29　每日 09:00～17:40<br>對象：應屆小六生　報名至 1/11<br><a href="https://docs.google.com/forms/d/e/1FAIpQLSej-vOYOuNZxLAqrzFaDcNrzPL8DHtXWbiAmlRHBBDe71Vang/viewform" target="_blank" rel="noopener" class="linetxt" style="color:var(--terra)">線上報名 →</a></div>
         </div>
       </div>
       <div class="course" style="background:var(--paper)">
@@ -602,6 +676,13 @@ footer b{color:#fff;font-family:"Noto Serif TC",serif;font-size:17px}
         <div class="cover" style="background:#FCEFD6">📱</div>
         <div class="pb"><div class="cat">家長專區</div><h4>三分鐘上手：東立 LINE 電子聯絡本怎麼看？</h4><p>從加入好友、綁定到查看成績級距，一步一步帶您完成。</p><div class="more">閱讀全文 →</div></div>
       </button>
+    </div>
+    <div class="vhead"><h3 class="serif">🎬 薇閣殺手題・解題影片</h3><p>東立老師拆解薇閣歷屆考題，在家也能跟著看。</p></div>
+    <div class="vids">
+      <a class="vcard" href="https://youtu.be/ZKgfdQH6HGg" target="_blank" rel="noopener"><div class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/ZKgfdQH6HGg/hqdefault.jpg" alt="113 年薇閣高中《數列規律》題型拆解" onerror="this.remove()"><span class="vplay">▶</span></div><div class="vb"><div class="cat">高中數學</div><h4>113 年薇閣高中《數列規律》題型拆解</h4></div></a>
+      <a class="vcard" href="https://youtu.be/EPyeQEz2XBg" target="_blank" rel="noopener"><div class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/EPyeQEz2XBg/hqdefault.jpg" alt="排列組合與機率：排位置、插空格不漏算" onerror="this.remove()"><span class="vplay">▶</span></div><div class="vb"><div class="cat">高中數學</div><h4>排列組合與機率：排位置、插空格不漏算</h4></div></a>
+      <a class="vcard" href="https://youtu.be/qvn7MuBmbB8" target="_blank" rel="noopener"><div class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/qvn7MuBmbB8/hqdefault.jpg" alt="九年級「比較利益」：圖表轉表格的解法" onerror="this.remove()"><span class="vplay">▶</span></div><div class="vb"><div class="cat">國中公民</div><h4>九年級「比較利益」：圖表轉表格的解法</h4></div></a>
+      <a class="vcard" href="https://youtu.be/2SGf0WbOJqQ" target="_blank" rel="noopener"><div class="vthumb"><img loading="lazy" src="https://i.ytimg.com/vi/2SGf0WbOJqQ/hqdefault.jpg" alt="勞動參與率與失業率怎麼算" onerror="this.remove()"><span class="vplay">▶</span></div><div class="vb"><div class="cat">國中公民</div><h4>勞動參與率與失業率怎麼算</h4></div></a>
     </div>
   </div>
 </section>
@@ -765,7 +846,12 @@ footer b{color:#fff;font-family:"Noto Serif TC",serif;font-size:17px}
   </div>
 </footer>
 
-<a href="#contact" class="btn float-cta">📞 預約試聽</a>
+<div class="fabs" aria-label="快速聯絡">
+  <a class="fab fab-tel" href="tel:0226271757" aria-label="打電話給東立"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="fab-tip">02-2627-1757</span></a>
+  <a class="fab fab-line" href="https://lin.ee/MQ1MJJx" target="_blank" rel="noopener" aria-label="LINE 詢問"><b>LINE</b><span class="fab-tip">LINE 線上詢問</span></a>
+  <a class="fab fab-book" href="#contact" aria-label="預約試聽"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg><span class="fab-tip">預約免費試聽</span></a>
+  <a class="fab fab-top" href="#" aria-label="回到頂端" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3B2A20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></a>
+</div>
 
 <script>
 const tabs=[...document.querySelectorAll('.tab')];
@@ -816,6 +902,7 @@ window.addEventListener('hashchange',route);route();
 const zm=document.getElementById('zoom'),ui=document.getElementById('uniImg');
 ui.addEventListener('click',()=>{zm.querySelector('img').src=ui.src;zm.classList.add('open');document.body.style.overflow='hidden';});
 zm.addEventListener('click',()=>{zm.classList.remove('open');document.body.style.overflow='';});
+const ft=document.querySelector('.fab-top');const onSc=()=>ft.classList.toggle('show',scrollY>500);addEventListener('scroll',onSc,{passive:true});onSc();
 </script>
 </body>
 </html>
