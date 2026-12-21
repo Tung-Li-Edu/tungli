@@ -37,6 +37,13 @@ ORG = {
         "addressCountry": "TW",
     },
     "areaServed": "臺北市內湖區",
+    "geo": {"@type": "GeoCoordinates", "latitude": 25.0787975, "longitude": 121.5887115},
+    "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJ0X_N7lmrQjQRIAj0uYxi5Dg",
+    "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"], "opens": "14:00", "closes": "21:30"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "22:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:30", "closes": "19:30"},
+    ],
     "sameAs": [FB, LINE],
 }
 
@@ -60,9 +67,21 @@ COURSES = [
                 "每次薇閣段考前開課，重點放在社會科：考前把重點統整成筆記講義，用薇閣歷屆試題實戰演練，課後在專屬群組解題。社會科拿穩了，校排就有進步空間。",
                 "東立也和北投的尚啓文理合開薇閣考前衝刺班，住北投的孩子放學就能到。",
             ]),
-            ("最近的成果", "ul", [
-                "115 年九年級第一次模擬考：20 位同學達 28 級分以上",
-                "115-1 薇閣第一次段考：九年級 3 位同學校排前 10",
+            ("115-1 薇閣第一次段考成果", "p", [
+                "這次段考，東立有 <b>13 位同學擠進薇閣校排前 100 名</b>，其中九年級 <b>3 位校排前 10</b>：李○庭校排第 1 名、蕭○甯第 4 名、王○程第 8 名。",
+                "<b>滿分</b>：李○庭生物、理化 100 分；王○程數學、理化 100 分；張○嘉理化、地科 100 分。",
+                "<b>各科高分</b>：國文最高 98 分、英文最高 97 分，數學有 5 位同學 91 分以上；譚○陞、林○妡的數學比全年級平均高出 15 分。",
+            ]),
+            ("校排前 100 名的東立同學（115-1 第一次段考）", "table", [
+                ("薇九", "李○庭", "第 1 名"), ("薇九", "蕭○甯", "第 4 名"), ("薇九", "王○程", "第 8 名"),
+                ("薇九", "張○嘉", "第 14 名"), ("薇八", "黃○睿", "第 54 名"), ("薇九", "曾○傑", "第 62 名"),
+                ("薇九", "譚○榮", "第 64 名"), ("薇八", "林○妡", "第 70 名"), ("薇八", "曾○芳", "第 83 名"),
+                ("薇九", "簡○彤", "第 87 名"), ("薇八", "譚○陞", "第 90 名"), ("薇八", "周○宸", "第 96 名"),
+                ("薇八", "姚○菲", "第 100 名"),
+            ]),
+            ("115 年九年級第一次模擬考", "p", [
+                "暑假的努力有了回報：<b>20 位同學達 28 級分以上</b>。各科拿到 A 以上的比例：國文 93.8%、社會 91.3%、自然 84.2%、數學 83.3%、英文 83.3%。",
+                "九年級上學期是薇閣直升成績採計的最後一個學期，也是比重最高的一學期，段考、模擬考都會列入。東立配合薇閣進度安排九年級課程，模擬考前整理重點、考後檢討錯題。",
             ]),
         ],
         audience="薇閣國中、高中學生（達人、東山、華興另有專班）",
@@ -234,6 +253,10 @@ main ul,main ol{padding-left:1.3em}
 main li{margin:4px 0}
 main li::marker{color:var(--terra)}
 .meta{font-size:14px;color:var(--ink2)}
+.hon{width:100%;border-collapse:collapse;font-size:15px}
+.hon th,.hon td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+.hon th{color:var(--terra);font-weight:700;font-size:13px;letter-spacing:.1em}
+.hon tr:nth-child(2) td,.hon tr:nth-child(3) td,.hon tr:nth-child(4) td{font-weight:700}
 .meta b{color:var(--ink)}
 article.post{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:34px 32px;margin:18px 0}
 article.post .cat{color:var(--terra);font-weight:700;font-size:13px;letter-spacing:.15em}
@@ -341,7 +364,12 @@ def build():
         path = c["slug"] + ".html"
         secs = ""
         for h, kind, items in c["sections"]:
-            inner = "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>" if kind == "ul" else "".join(f"<p>{x}</p>" for x in items)
+            if kind == "ul":
+                inner = "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+            elif kind == "table":
+                inner = '<table class="hon"><tr><th>年級</th><th>姓名</th><th>校排</th></tr>' + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in items) + '</table><p class="meta" style="margin-top:8px">資料來源：東立 Facebook 粉絲專頁 115 學年度第 1 學期第一次段考國中榮譽榜。為保護學生隱私，姓名以 ○ 代替。</p>'
+            else:
+                inner = "".join(f"<p>{x}</p>" for x in items)
             secs += f"<section><h2>{h}</h2>{inner}</section>\n"
         secs += f'<section><h2>招收對象與上課時間</h2><p class="meta"><b>招收：</b>{c["audience"]}<br><b>上課時間、費用：</b>歡迎<a href="{LINE}" style="color:var(--terra);text-decoration:underline">加入東立 LINE 官方帳號</a>詢問，或來電 {TEL}</p></section>'
         a, b = c["color"].split(",")
