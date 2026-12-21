@@ -13,6 +13,7 @@ LINE = "https://lin.ee/MQ1MJJx"
 TEL = "02-2627-1757"
 TEL_URI = "tel:0226271757"
 FB = "https://www.facebook.com/ToriLiberalArts/"
+YT = "https://www.youtube.com/@donglicramscool"
 ADDRESS = "臺北市內湖區文德路240號2樓"
 PLACE = "霸味薑母鴨內湖旗艦店樓上・捷運文德站約 450 公尺・內湖國中約 290 公尺"
 TODAY = datetime.date.today().isoformat()
@@ -45,7 +46,7 @@ ORG = {
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "22:00"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:30", "closes": "19:30"},
     ],
-    "sameAs": [FB, LINE],
+    "sameAs": [FB, LINE, YT],
     "employee": [
         {"@type": "Person", "name": "姜主任", "jobTitle": "數學主任", "alumniOf": "國立臺灣師範大學（數學碩士）"},
         {"@type": "Person", "name": "胡主任", "jobTitle": "數學主任", "alumniOf": "國立成功大學（數學碩士）"},
@@ -340,7 +341,7 @@ def page(path, title, desc, body, jsonld, og_type="website"):
 </div>
 <footer><div class="wrap">
   <img src="{root}assets/logo-mark.png" alt="東立文理" style="width:56px">
-  <div><b>臺北市私立東立文理短期補習班</b>　北市補習班證字第 7291 號・北市教終字第10336478900號<br>{ADDRESS}（{PLACE}）<br>　電話 <a href="{TEL_URI}">{TEL}</a>　<a href="{LINE}">LINE 官方帳號</a>　<a href="{FB}">Facebook</a></div>
+  <div><b>臺北市私立東立文理短期補習班</b>　北市補習班證字第 7291 號・北市教終字第10336478900號<br>{ADDRESS}（{PLACE}）<br>　電話 <a href="{TEL_URI}">{TEL}</a>　<a href="{LINE}">LINE 官方帳號</a>　<a href="{FB}">Facebook</a>　<a href="{YT}">YouTube</a></div>
 </div></footer>
 {FABS.replace('{root}', root)}
 </body>
