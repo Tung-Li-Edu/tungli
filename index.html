@@ -6,7 +6,7 @@
 <meta name="google-site-verification" content="Vv6vceFhWllihWM6C5kLIab5UMtJC_gUHkFUjQSVPgI" />
 <meta name="description" content="東立文理補習班，內湖文德路。薇閣專班、小六升私中課程、匡衡計畫夜自習、家教班。有溫度的陪伴，目標明確的課程。">
 <meta property="og:title" content="東立文理補習班｜內湖最有溫度的補習班">
-<meta property="og:description" content="薇閣專班・小六升私中課程・匡衡夜自習。歡迎預約免費試聽！">
+<meta property="og:description" content="薇閣專班・小六升私中課程・匡衡夜自習。歡迎預約試聽！">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tung-li-edu.github.io/tungli/">
 <meta property="og:image" content="https://tung-li-edu.github.io/tungli/assets/logo-big.png">
@@ -424,12 +424,20 @@ br.m{display:none}
 .trust p{color:var(--ink2);max-width:620px;margin:0 auto}
 #trust{padding:40px 0 10px}
 #trial-cta{padding:30px 0 60px}
-.cta-red{background:repeating-conic-gradient(from 0deg at 50% 40%,#B3261E 0 9deg,#BF3A2E 9deg 18deg);border-radius:28px;padding:44px 28px;text-align:center;color:#fff}
+.cta-red{position:relative;overflow:hidden;background:linear-gradient(135deg,#1E3360,#2F4A7E);border-radius:28px;padding:46px 28px;text-align:center;color:#fff}
+.cta-red::before,.cta-red::after{content:"";position:absolute;border-radius:50%;background:rgba(232,169,74,.16)}
+.cta-red::before{width:320px;height:320px;top:-140px;right:-90px}
+.cta-red::after{width:220px;height:220px;bottom:-110px;left:-60px;background:rgba(200,100,59,.22)}
+.cta-red>*{position:relative}
 .cta-red h3{font-size:32px;line-height:1.45;font-weight:900}
-.cta-red p{margin:14px auto 26px;max-width:560px;font-size:17px;opacity:.95}
-.cta-red a{display:block;max-width:440px;margin:12px auto 0;padding:14px;border-radius:999px;font-weight:900;font-size:18px;letter-spacing:.1em}
-.cta-y{background:#F6B92F;color:#3B2A20}
-.cta-g{background:#06C755;color:#fff}
+.cta-red p{margin:14px auto 26px;max-width:600px;font-size:17px;opacity:.95}
+.cta-red p small{font-size:14px;opacity:.8}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-red a{display:inline-block;min-width:220px;padding:14px 28px;border-radius:999px;font-weight:900;font-size:17px;letter-spacing:.08em}
+.cta-y{background:var(--terra);color:#fff}
+.cta-y:hover{background:var(--terra-d)}
+.cta-g{border:2px solid #fff;color:#fff}
+.cta-g:hover{background:#fff;color:#1E3360}
 .ncard.sq .ndm img{aspect-ratio:1/1}
 @media(max-width:760px){.core h2{font-size:22px}br.m{display:inline}.cta-red h3{font-size:25px}.trust h3{font-size:21px}.trust{padding:24px 18px}}
 .sched{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -524,7 +532,7 @@ br.m{display:none}
       <h1 class="serif">內湖<em>最有溫度</em>的<br>補習班</h1>
       <p class="lead">東立在內湖文德路上，2014 年立案。我們主要帶薇閣的國高中生，還有準備考私中的小五、小六。我們堅持精緻教育，老師叫得出每個孩子的名字，也清楚每個孩子的學習狀況和需要。</p>
       <div class="hero-actions">
-        <a href="#contact" class="btn">預約免費試聽 →</a>
+        <a href="#contact" class="btn">預約試聽 →</a>
         <a href="#course-list" class="btn ghost">看看課程</a>
       </div>
       <a class="gbadge" href="https://search.google.com/local/writereview?placeid=ChIJ0X_N7lmrQjQRIAj0uYxi5Dg" target="_blank" rel="noopener"><b>★★★★★</b>Google 評價 4.8 分<span class="gb-cta">・幫我們寫評論 →</span></a>
@@ -906,9 +914,8 @@ br.m{display:none}
   <div class="wrap">
     <div class="cta-red">
       <h3 class="serif">不確定孩子適合哪一班？<br>先來試聽一堂</h3>
-      <p>一堂課免費試聽，主任親自和家長諮詢，幫孩子找到最適合的班。</p>
-      <a class="cta-y" href="#contact">立即預約試聽</a>
-      <a class="cta-g" href="https://lin.ee/MQ1MJJx" target="_blank" rel="noopener">加 LINE 詢問</a>
+      <p>試聽當天不收費，主任親自和家長諮詢，幫孩子找到最適合的班。<br><small>決定正式報名的話，學費從試聽當天開始計算。</small></p>
+      <div class="cta-btns"><a class="cta-y" href="#contact">立即預約試聽</a><a class="cta-g" href="https://lin.ee/MQ1MJJx" target="_blank" rel="noopener">加 LINE 詢問</a></div>
     </div>
   </div>
 </section>
@@ -1121,7 +1128,7 @@ br.m{display:none}
       <h2>常見問題</h2>
     </div>
     <div class="faq">
-      <details><summary>可以先試聽再決定嗎？</summary><p>可以！歡迎填寫下方表單或來電預約免費試聽，我們會安排適合孩子程度的班級，並在課後與家長說明孩子的學習狀況。</p></details>
+      <details><summary>可以先試聽再決定嗎？</summary><p>可以！試聽當天不收費（決定正式報名的話，學費從試聽當天開始計算）。歡迎填寫下方表單或來電預約試聽，我們會安排適合孩子程度的班級，並在課後與家長說明孩子的學習狀況。</p></details>
       <details><summary>一班大約多少人？</summary><p>東立採小班制教育，每班人數上限為 30 人，照顧好每一個學生。</p></details>
       <details><summary>東立在哪裡？好接送嗎？</summary><p>東立位於臺北市內湖區文德路 240 號 2 樓，就在<b>霸味薑母鴨內湖旗艦店樓上</b>。距離捷運文湖線<b>文德站</b>約 450 公尺，距離內湖國中約 290 公尺；公車可搭到「文德站（碧湖公園）」，站旁也有 YouBike 2.0 租借站。</p></details>
       <details><summary>孩子程度跟不上怎麼辦？</summary><p>入班前會先了解孩子的程度，上課期間老師也會依測驗結果個別加強，並透過聯絡本與家長保持溝通。</p></details>
@@ -1167,7 +1174,7 @@ br.m{display:none}
       </div>
 
       <form id="form">
-        <h3>預約免費試聽</h3>
+        <h3>預約試聽</h3>
         <div class="sub" id="formSub">填好後按送出，預約內容會直接傳給東立，我們會盡快以電話與您聯繫</div>
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <div class="row">
@@ -1212,7 +1219,7 @@ br.m{display:none}
 <div class="fabs" aria-label="快速聯絡">
   <a class="fab fab-tel" href="tel:0226271757" aria-label="打電話給東立"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="fab-tip">02-2627-1757</span></a>
   <a class="fab fab-line" href="https://lin.ee/MQ1MJJx" target="_blank" rel="noopener" aria-label="LINE 詢問"><b>LINE</b><span class="fab-tip">LINE 線上詢問</span></a>
-  <a class="fab fab-book" href="#contact" aria-label="預約試聽"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg><span class="fab-tip">預約免費試聽</span></a>
+  <a class="fab fab-book" href="#contact" aria-label="預約試聽"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg><span class="fab-tip">預約試聽</span></a>
   <a class="fab fab-top" href="#" aria-label="回到頂端" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3B2A20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></a>
 </div>
 
@@ -1253,7 +1260,7 @@ send({signal:ctl.signal}).then(r=>r.json()).then(j=>{if(!j.success)throw 0;ok.st
 
 const reader=document.getElementById('reader'),rb=document.getElementById('readerBody');
 function openPost(id){const src=document.getElementById('src-'+id);if(!src)return;
-  rb.innerHTML='<button class="close" aria-label="關閉">×</button>'+src.innerHTML+'<div class="cta"><span>想了解孩子適合哪個班？</span><a href="#contact" class="btn">預約免費試聽</a></div>';
+  rb.innerHTML='<button class="close" aria-label="關閉">×</button>'+src.innerHTML+'<div class="cta"><span>想了解孩子適合哪個班？</span><a href="#contact" class="btn">預約試聽</a></div>';
   reader.classList.add('open');reader.scrollTop=0;document.body.style.overflow='hidden';
   rb.querySelector('.close').onclick=closePost;rb.querySelector('.cta a').onclick=()=>{closePost();};
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);}
