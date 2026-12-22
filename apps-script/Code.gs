@@ -1,6 +1,7 @@
 /**
- * 東立官網・預約試聽表單
+ * 東立官網・預約試聽表單＋活動報名
  * 收到官網送出的預約 → 存進這份試算表的「預約試聽」工作表 → 用東立 LINE 官方帳號推播通知主任
+ * 收到官網活動報名（寒假特訓班、模擬測驗）→ 存進各活動自己的工作表 → LINE 通知主任
  *
  * 需要在「專案設定 → 指令碼屬性」新增兩個屬性：
  *   LINE_TOKEN    ：LINE 官方帳號的 Channel access token（長期）
@@ -10,10 +11,25 @@
 const SHEET_NAME = '預約試聽';
 const HEADERS = ['送出時間', '來源', '家長姓名', '聯絡電話', '學生年級', '有興趣的課程', '想詢問的事情', '處理狀態'];
 
+// 官網活動報名：每個活動一個工作表，欄位順序照這裡
+const EVENTS = {
+  winter2027: {
+    sheet: '寒假特訓班報名', title: '2027 小六升私中寒假特訓班',
+    fields: [['email', 'Email'], ['stu', '學生姓名'], ['school', '就讀國小'], ['parent', '家長姓名'], ['phone', '家長手機'],
+             ['target', '目標私中'], ['want', '我要報名'], ['heard', '如何得知'], ['msg', '留言']]
+  },
+  mock2027: {
+    sheet: '模擬測驗報名', title: '2027 小六升私中模擬測驗',
+    fields: [['email', 'Email'], ['stu', '學生姓名'], ['school', '就讀國小'], ['fee', '收費標準'], ['parent', '家長姓名'], ['phone', '家長手機'],
+             ['target', '目標私中'], ['want', '報名場次'], ['lunch', '午餐需求'], ['heard', '如何得知'], ['msg', '留言']]
+  }
+};
+
 function doPost(e) {
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (d._honey) return json_({ success: true }); // 機器人填了隱藏欄位，直接略過
+    if (d.type === 'signup') return signup_(d);
 
     const clean = s => String(s || '').trim().slice(0, 500);
     const row = {
@@ -51,9 +67,32 @@ function doPost(e) {
   }
 }
 
+function signup_(d) {
+  const ev = EVENTS[d.event];
+  if (!ev) return json_({ success: false, message: '找不到這個活動' });
+  const f = d.fields || {};
+  const clean = s => String(s || '').trim().slice(0, 500);
+  const vals = ev.fields.map(([k]) => clean(f[k]));
+  if (!clean(f.stu) || !clean(f.parent) || !clean(f.phone)) return json_({ success: false, message: '缺少學生姓名、家長姓名或電話' });
+
+  const now = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy/MM/dd HH:mm');
+  const headers = ['送出時間'].concat(ev.fields.map(x => x[1]), ['處理狀態']);
+  const sh = sheetOf_(ev.sheet, headers);
+  sh.appendRow([now].concat(vals.map((v, i) => ev.fields[i][0] === 'phone' ? "'" + v : v), ['未聯絡']));
+
+  try {
+    pushLine_(['📝 官網有新的報名：' + ev.title, '時間：' + now]
+      .concat(ev.fields.filter(([k]) => k !== 'email').map(([k, label]) => label + '：' + (clean(f[k]) || '（未填）')))
+      .join('\n'));
+  } catch (err) {
+    console.error('LINE 通知失敗：' + err);
+  }
+  return json_({ success: true });
+}
+
 // 用瀏覽器打開網址時顯示，確認部署成功
 function doGet() {
-  return json_({ ok: true, service: '東立官網預約試聽' });
+  return json_({ ok: true, service: '東立官網預約試聽＋活動報名', events: Object.keys(EVENTS) });
 }
 
 /** 第一次先執行這個：建立工作表和標題列 */
@@ -87,13 +126,17 @@ function checkLine() {
 }
 
 function sheet_() {
+  return sheetOf_(SHEET_NAME, HEADERS);
+}
+
+function sheetOf_(name, headers) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sh = ss.getSheetByName(SHEET_NAME);
-  if (!sh) sh = ss.insertSheet(SHEET_NAME);
+  let sh = ss.getSheetByName(name);
+  if (!sh) sh = ss.insertSheet(name);
   if (sh.getLastRow() === 0) {
-    sh.appendRow(HEADERS);
+    sh.appendRow(headers);
     sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#F3E7D6');
+    sh.getRange(1, 1, 1, headers.length).setFontWeight('bold').setBackground('#F3E7D6');
   }
   return sh;
 }
