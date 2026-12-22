@@ -61,7 +61,7 @@ COURSES = [
         color="#C8643B,#D9824F",
         title="薇閣專班｜內湖東立文理補習班・薇閣國中高中段考複習",
         desc="東立薇閣專班：給薇閣國中、高中學生，進度跟著學校走，照薇閣段考出題方式複習。國中數學、理化、社會，高中數學、物理、化學，九年級直升與段考考前衝刺班。",
-        lead="給薇閣國中、高中的學生。進度跟著學校走，複習照薇閣段考的出題方式準備。達人、東山、華興也有開專班。",
+        lead="給薇閣國中、高中的學生。進度跟著學校走，複習照薇閣段考的出題方式準備。達人女中另有<a href=\"talent.html\" style=\"color:#fff;text-decoration:underline\">達人專班</a>。",
         sections=[
             ("上課內容", "ul", [
                 "國中數學、理化、社會段考複習",
@@ -95,15 +95,44 @@ COURSES = [
                 "九年級上學期是薇閣直升成績採計的最後一個學期，也是比重最高的一學期，段考、模擬考都會列入。東立配合薇閣進度安排九年級課程，模擬考前整理重點、考後檢討錯題。",
             ]),
         ],
-        audience="薇閣國中、高中學生（達人、東山、華興另有專班）",
+        audience="薇閣國中、高中學生（達人女中另有達人專班）",
+        related=["wego-exam-tips"],
+    ),
+    dict(
+        slug="talent", name="達人專班", en="TALENT",
+        color="#5B3E94,#7A5BB3",
+        title="達人專班｜內湖東立文理補習班・達人女中數學理化英文",
+        desc="東立達人專班：給達人女中七、八年級學生。七年級數學週二 18:00～21:00；八年級數學週三、理化週四 18:00～21:00，英文週六 19:00～21:30。跟著學校進度，段考前加強複習，三位主任領軍。",
+        lead="給達人女中的國中生。平日晚上上課，跟著學校進度，段考前加強複習。三位主任領軍，小班制照顧每一個孩子。",
+        sections=[
+            ("七年級上課時間", "ul", [
+                "數學：週二 18:00～21:00",
+            ]),
+            ("八年級上課時間", "ul", [
+                "數學：週三 18:00～21:00",
+                "理化：週四 18:00～21:00",
+                "英文：週六 19:00～21:30",
+            ]),
+            ("上課方式", "ul", [
+                "跟著學校進度上課，段考前加強複習",
+                "作業群組隨時問，小考成績回報家長",
+                "小班制，老師看得到每個孩子",
+            ]),
+            ("主任團隊", "ul", [
+                "<b>姜主任</b>（數學）國立臺灣師範大學數學碩士：「把數學教簡單，讓學生不害怕數學！」",
+                "<b>胡主任</b>（數學）國立成功大學數學碩士：「我是東立最資深的數學老師，大學微積分也難不倒我！」",
+                "<b>Rich 主任</b>（社會）國立政治大學學士：「文科是我的強項，給我六小時，幫你拿到段考社會科 300 分！」",
+            ]),
+        ],
+        audience="達人女中七、八年級學生",
         related=["wego-exam-tips"],
     ),
     dict(
         slug="private-school", name="小六升私中課程", en="PRIVATE SCHOOL PREP",
         color="#7E9A7A,#97B293",
         title="小六升私中課程｜內湖東立文理補習班・薇閣延平達人東山華興入學考",
-        desc="東立小六升私中課程：小五、小六準備薇閣、延平、達人、東山、華興等私中入學考。國文、數學、英文，一週上課兩次，搭配升私中模擬測驗與寒假七天特訓班。",
-        lead="小五、小六準備考私中，像是薇閣、延平、達人、東山、華興的入學考。私中考題範圍廣、題型靈活，孩子需要有系統地理解和應用。一週上課兩次，一步一步累積實力。",
+        desc="東立小六升私中課程：小五、小六準備薇閣、延平、達人、東山、華興等私中入學考。國文、數學、英文，週六上正課，週二數學輔導、週四國文輔導（17:00～19:00），搭配升私中模擬測驗與寒假七天特訓班。",
+        lead="小五、小六準備考私中，像是薇閣、延平、達人、東山、華興的入學考。私中考題範圍廣、題型靈活，孩子需要有系統地理解和應用。週六上正課，週二數學輔導、週四國文輔導（17:00～19:00），一步一步累積實力。",
         sections=[
             ("三科怎麼準備", "ul", [
                 "數學：系統整理常考題型，練習看出題目從哪裡下手",
@@ -125,11 +154,11 @@ COURSES = [
         slug="night-study", name="匡衡計畫・夜自習", en="NIGHT STUDY",
         color="#B8862F,#E0A94A",
         title="匡衡計畫夜自習｜內湖東立文理補習班・國高中晚自習",
-        desc="東立匡衡計畫夜自習：每週二、三、四晚上開放安靜的自習教室，線上預約座位，讓國高中生有固定的讀書時段。",
+        desc="東立匡衡計畫夜自習：每週二、三、四 18:00～21:00 開放安靜的自習教室，線上預約座位，讓國高中生有固定的讀書時段。",
         lead="名字取自「鑿壁偷光」的匡衡。晚上留一間安靜的教室，讓孩子有一個固定的讀書時段，把讀書習慣穩穩養起來。",
         sections=[
             ("開放方式", "ul", [
-                "每週二、三、四晚上開放",
+                "每週二、三、四 18:00～21:00 開放",
                 "線上預約座位",
                 "段考後那一週休息",
             ]),
@@ -158,7 +187,7 @@ COURSES = [
             ("東立獎學金", "p", ["私中上榜，頒發東立獎學金 3,000 元。"]),
         ],
         audience="應屆小六生",
-        signup="https://docs.google.com/forms/d/e/1FAIpQLSej-vOYOuNZxLAqrzFaDcNrzPL8DHtXWbiAmlRHBBDe71Vang/viewform",
+        signup="winter-camp-signup.html",
         related=["private-school", "private-school-math"],
     ),
 ]
@@ -350,7 +379,7 @@ def page(path, title, desc, body, jsonld, og_type="website"):
 
 
 def cta(signup=None):
-    first = f'<a class="b1" href="{signup}" target="_blank" rel="noopener">線上報名</a>' if signup else '<a class="b1" href="{root}index.html#contact">預約免費試聽</a>'
+    first = f'<a class="b1" href="{signup}" target="_blank" rel="noopener">線上報名</a>' if signup else '<a class="b1" href="{root}index.html#contact">預約試聽</a>'
     return f"""<div class="cta"><h2>想了解更多，或帶孩子來試聽？</h2><p>上課時間、費用和班級安排，歡迎直接詢問主任。</p>
 <div class="row">{first}<a class="b2" href="{LINE}" target="_blank" rel="noopener">LINE 詢問</a><a class="b3" href="{TEL_URI}">撥打 {TEL}</a></div></div>"""
 
@@ -422,6 +451,7 @@ def build():
             f'<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="UTF-8"><meta name="robots" content="noindex">'
             f'<link rel="canonical" href="{SITE}{new}"><meta http-equiv="refresh" content="0; url={SITE}{new}">'
             f'<title>東立文理補習班</title></head><body><a href="{SITE}{new}">前往新網址</a></body></html>')
+    urls += [("winter-camp-signup.html", "monthly", "0.7"), ("mock-exam-signup.html", "monthly", "0.7")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{f}</changefreq><priority>{p}</priority></url>\n" for u, f, p in urls)
     sm += "</urlset>\n"
