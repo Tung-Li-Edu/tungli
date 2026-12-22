@@ -445,6 +445,11 @@ br.m{display:none}
 .sched td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
 .sched td small{display:block;font-size:12px;color:var(--muted)}
 .sched td:nth-child(-n+2),.sched th:nth-child(-n+2){white-space:nowrap}.sched td,.sched th{padding-left:8px;padding-right:8px}
+.ctabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.ctab{font:inherit;font-weight:700;font-size:16px;padding:10px 24px;border-radius:999px;border:2px solid var(--terra);background:var(--paper);color:var(--terra);cursor:pointer}
+.ctab.on{background:var(--terra);color:#fff}
+#cgrid .course[hidden]{display:none}
+@media(max-width:480px){.ctabs{gap:6px}.ctab{padding:8px 13px;font-size:15px}}
 .ncard.wide{grid-column:1/-1;display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start}
 .ncard.wide .ndm{margin:0}
 .ncard.wide .nbody{display:flex;flex-direction:column}
@@ -641,10 +646,11 @@ br.m{display:none}
     <div class="sec-head">
       <div class="tag">COURSES</div>
       <h2>課程介紹</h2>
-      <p>依年級找到適合孩子的班，每堂課都可以先預約試聽。</p>
+      <p>點選分類，找到適合孩子的班，每堂課都可以先預約試聽。</p>
     </div>
-    <div class="courses">
-      <div class="course c2">
+    <div class="ctabs" role="tablist" aria-label="課程分類"><button type="button" class="ctab on" data-cat="wego">薇閣專班</button><button type="button" class="ctab" data-cat="prep">升私中</button><button type="button" class="ctab" data-cat="pub">公立國高中</button></div>
+    <div class="courses" id="cgrid">
+      <div class="course c2" data-cat="prep">
         <div class="course-top" style="background:linear-gradient(135deg,#B8862F,#E0A94A)">
           <span class="gbadge" style="color:#B8862F">小五</span>
           <div class="lv">MATH 5</div>
@@ -660,7 +666,7 @@ br.m{display:none}
           <a class="cbtn" href="#contact" data-course="小五數學">預約這堂試聽 →</a>
         </div>
       </div>
-      <div class="course c2">
+      <div class="course c2" data-cat="prep">
         <div class="course-top" style="background:linear-gradient(135deg,#5E7A5A,#7E9A7A)">
           <span class="gbadge" style="color:#5E7A5A">小五</span>
           <div class="lv">CHINESE 5</div>
@@ -676,7 +682,7 @@ br.m{display:none}
           <a class="cbtn" href="#contact" data-course="小五升私中國文">預約這堂試聽 →</a>
         </div>
       </div>
-      <div class="course c2">
+      <div class="course c2" data-cat="prep">
         <div class="course-top" style="background:linear-gradient(135deg,#7E9A7A,#97B293)">
           <span class="gbadge" style="color:#7E9A7A">小六</span>
           <div class="lv">PRIVATE SCHOOL PREP</div>
@@ -692,7 +698,7 @@ br.m{display:none}
           <a class="cbtn" href="#contact" data-course="小六升私中課程">預約這堂試聽 →</a>
         </div>
       </div>
-      <div class="course c2">
+      <div class="course c2" data-cat="pub">
         <div class="course-top" style="background:linear-gradient(135deg,#3E5A94,#5B78B3)">
           <span class="gbadge" style="color:#3E5A94">七年級</span>
           <div class="lv">PUBLIC JHS 7</div>
@@ -708,7 +714,7 @@ br.m{display:none}
           <a class="cbtn" href="#contact" data-course="公立七年級數學">預約這堂試聽 →</a>
         </div>
       </div>
-      <div class="course c2">
+      <div class="course c2" data-cat="wego">
         <div class="course-top" style="background:linear-gradient(135deg,#C8643B,#D9824F)">
           <span class="gbadge" style="color:#C8643B">七年級</span>
           <div class="lv">WEGO 7</div>
@@ -724,7 +730,7 @@ br.m{display:none}
           <a class="cbtn" href="#contact" data-course="薇閣專班">預約這堂試聽 →</a>
         </div>
       </div>
-      <div class="course c2">
+      <div class="course c2" data-cat="pub">
         <div class="course-top" style="background:linear-gradient(135deg,#2F4A7E,#3E5A94)">
           <span class="gbadge" style="color:#2F4A7E">八年級</span>
           <div class="lv">PUBLIC JHS 8</div>
@@ -740,7 +746,7 @@ br.m{display:none}
           <a class="cbtn" href="#contact" data-course="公立八年級（數學／理化／英文）">預約這堂試聽 →</a>
         </div>
       </div>
-      <div class="course c2">
+      <div class="course c2" data-cat="wego">
         <div class="course-top" style="background:linear-gradient(135deg,#C8643B,#D9824F)">
           <span class="gbadge" style="color:#C8643B">八年級</span>
           <div class="lv">WEGO 8</div>
@@ -756,7 +762,7 @@ br.m{display:none}
           <a class="cbtn" href="#contact" data-course="薇閣專班">預約這堂試聽 →</a>
         </div>
       </div>
-      <div class="course c2">
+      <div class="course c2" data-cat="wego">
         <div class="course-top" style="background:linear-gradient(135deg,#A84E2A,#C8643B)">
           <span class="gbadge" style="color:#A84E2A">九年級</span>
           <div class="lv">GRADE 9 DIRECT</div>
@@ -772,7 +778,7 @@ br.m{display:none}
           <a class="cbtn" href="#contact" data-course="九年級直升班">預約這堂試聽 →</a>
         </div>
       </div>
-      <div class="course c2">
+      <div class="course c2" data-cat="pub">
         <div class="course-top" style="background:linear-gradient(135deg,#7A3B1E,#A84E2A)">
           <span class="gbadge" style="color:#7A3B1E">九年級</span>
           <div class="lv">CAP SPRINT</div>
@@ -788,7 +794,7 @@ br.m{display:none}
           <a class="cbtn" href="#contact" data-course="會考衝刺菁英班">預約這堂試聽 →</a>
         </div>
       </div>
-      <div class="course c2">
+      <div class="course c2" data-cat="pub">
         <div class="course-top" style="background:linear-gradient(135deg,#233B6E,#2F4A7E)">
           <span class="gbadge" style="color:#2F4A7E">高一</span>
           <div class="lv">PUBLIC SHS 1</div>
@@ -804,7 +810,7 @@ br.m{display:none}
           <a class="cbtn" href="#contact" data-course="公立高一菁英班">預約這堂試聽 →</a>
         </div>
       </div>
-      <div class="course c2">
+      <div class="course c2" data-cat="wego">
         <div class="course-top" style="background:linear-gradient(135deg,#C8643B,#D9824F)">
           <span class="gbadge" style="color:#C8643B">高一</span>
           <div class="lv">WEGO SHS 1</div>
@@ -820,7 +826,7 @@ br.m{display:none}
           <a class="cbtn" href="#contact" data-course="薇閣專班">預約這堂試聽 →</a>
         </div>
       </div>
-      <div class="course c2">
+      <div class="course c2" data-cat="wego">
         <div class="course-top" style="background:linear-gradient(135deg,#C8643B,#D9824F)">
           <span class="gbadge" style="color:#C8643B">高二</span>
           <div class="lv">WEGO SHS 2</div>
@@ -1236,6 +1242,9 @@ function goHash(){const h=decodeURIComponent(location.hash.slice(1));
   showTab(t);
   if(el===t||el===t.querySelector('section,.hero')){window.scrollTo(0,0);}else{requestAnimationFrame(()=>el.scrollIntoView());}}
 window.addEventListener('hashchange',goHash);goHash();
+(function(){const tabs=[...document.querySelectorAll('.ctab')],cards=[...document.querySelectorAll('#cgrid .course')];
+function pick(c){tabs.forEach(t=>{const on=t.dataset.cat===c;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});cards.forEach(k=>k.hidden=k.dataset.cat!==c);}
+tabs.forEach(t=>t.addEventListener('click',()=>pick(t.dataset.cat)));pick('wego');})();
 document.querySelectorAll('.cbtn[data-course]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.course;document.querySelectorAll('input[name=course]').forEach(c=>{if(c.value===v)c.checked=true;});}));
 // 預約表單：資料一律送到 Google Apps Script（存試算表＋LINE 通知主任）；手機另外跳到東立 LINE 官方帳號並帶入內容
 const FORM_URL='https://script.google.com/macros/s/AKfycbzC2m_FgT21Q3kM0uDL1si3JTm3VlGmuokng098VfTC3uSc2VdG2mSz22_jt7shB4ngxQ/exec';// ← 部署 Apps Script 後，把網頁應用程式網址貼在這裡
