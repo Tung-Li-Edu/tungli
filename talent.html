@@ -44,10 +44,6 @@ main ul,main ol{padding-left:1.3em}
 main li{margin:4px 0}
 main li::marker{color:var(--terra)}
 .meta{font-size:14px;color:var(--ink2)}
-.hon{width:100%;border-collapse:collapse;font-size:15px}
-.hon th,.hon td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
-.hon th{color:var(--terra);font-weight:700;font-size:13px;letter-spacing:.1em}
-.hon tr:nth-child(2) td,.hon tr:nth-child(3) td,.hon tr:nth-child(4) td{font-weight:700}
 .meta b{color:var(--ink)}
 article.post{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:34px 32px;margin:18px 0}
 article.post .cat{color:var(--terra);font-weight:700;font-size:13px;letter-spacing:.15em}
@@ -56,6 +52,29 @@ article.post .date{font-size:13px;color:var(--muted);margin-bottom:18px}
 article.post h2{font-size:21px;margin:26px 0 8px}
 article.post p{margin:10px 0}
 article.post a{color:var(--terra);text-decoration:underline}
+.posters{display:grid;gap:14px;margin:14px 0 6px}
+.posters.n1{max-width:640px;margin:14px auto 6px}
+.posters.n3{grid-template-columns:repeat(3,1fr)}
+.posters img{display:block;width:100%;height:auto;border-radius:12px}
+.posters span{display:block;text-align:center;font-weight:700;font-size:14px;color:var(--terra);margin-top:6px}
+main section.cwrap{background:none;border:0;padding:8px 0}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.course{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.course-top{padding:24px 24px 18px;color:#fff}
+.course-top .lv{font-size:13px;opacity:.9;letter-spacing:.1em}
+.course-top h3{font-family:"Noto Serif TC",serif;font-size:23px;line-height:1.4}
+.gbadge{display:inline-block;background:#fff;font-weight:900;font-size:14px;padding:3px 14px;border-radius:999px;margin-bottom:8px;letter-spacing:.08em}
+.course-body{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column;font-size:15px}
+.course-body p{color:var(--ink2);margin-bottom:12px}
+.course-body ul{margin-bottom:14px;flex:1}
+.course-meta{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+.linetxt{color:#06A04A;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.fit{font-size:14px;color:var(--terra-d);background:var(--sand);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.gold{background:#FDF3DC;color:#8A5A12;font-weight:700;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.6}
+.cbtn{margin-top:14px;align-self:flex-start;background:var(--terra);color:#fff;padding:9px 20px;border-radius:999px;font-size:14px;font-weight:700}
+.sched{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sched th{background:var(--sand);color:var(--terra-d);text-align:left;padding:7px 10px;font-size:13px}
+.sched td{padding:8px 10px;border-top:1px solid var(--line)}
 .cta{background:var(--sand);border-radius:var(--r);padding:28px;text-align:center;margin:26px 0}
 .cta h2{font-size:22px}
 .cta p{color:var(--ink2);margin:6px 0 16px}
@@ -74,7 +93,7 @@ footer a{color:#fff;text-decoration:underline}
 .fabs{position:fixed;right:18px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:12px}
 .fab{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(60,40,20,.45);color:#fff;font-weight:700;font-size:13px}
 .fab-tel{background:var(--terra)}.fab-line{background:#06C755}.fab-book{background:var(--sage)}
-@media (max-width:760px){.nav nav{display:none}.hero h1{font-size:26px}.hero{padding:26px 22px}main section,article.post{padding:22px 20px}article.post h1{font-size:24px}.fab{width:46px;height:46px}}
+@media (max-width:760px){.courses{grid-template-columns:1fr}.posters.n3{grid-template-columns:1fr 1fr}.posters.n3 a:first-child{grid-column:1/-1}.nav nav{display:none}.hero h1{font-size:26px}.hero{padding:26px 22px}main section,article.post{padding:22px 20px}article.post h1{font-size:24px}.fab{width:46px;height:46px}}
 </style>
 <script type="application/ld+json">
 {
@@ -210,13 +229,44 @@ footer a{color:#fff;text-decoration:underline}
 <div class="crumb"><a href="index.html">首頁</a> › <a href="index.html#courses">課程介紹</a> › 達人專班</div>
 <div class="hero" style="background:linear-gradient(135deg,#5B3E94,#7A5BB3)"><div class="lv">TALENT</div><h1>達人專班</h1><p>給達人女中的國中生。平日晚上上課，跟著學校進度，段考前加強複習。三位主任領軍，小班制照顧每一個孩子。</p></div>
 <main>
-<section><h2>115-1 第二次段考榮譽榜</h2><p>三位同學班排前四，數學 91 分、理化 92 分都是班上最高，恭喜！</p><a href="assets/results/talent-115-1-2.jpg" target="_blank" rel="noopener"><img src="assets/results/talent-115-1-2.jpg" alt="115-1 第二次段考 達人中學榮譽榜：三位同學班排前四，數學、理化最高 91、92 分" width="1080" height="1080" style="display:block;width:100%;max-width:640px;height:auto;margin:14px auto 0;border-radius:14px"></a><p class="meta" style="text-align:center">點圖可放大查看</p></section>
-<section><h2>七年級上課時間</h2><ul><li>數學：週二 18:00～21:00</li></ul></section>
-<section><h2>八年級上課時間</h2><ul><li>數學：週三 18:00～21:00</li><li>理化：週四 18:00～21:00</li><li>英文：週六 19:00～21:30</li></ul></section>
-<section><h2>上課方式</h2><ul><li>跟著學校進度上課，段考前加強複習</li><li>作業群組隨時問，小考成績回報家長</li><li>小班制，老師看得到每個孩子</li></ul></section>
+<section><h2>115-1 第二次段考榮譽榜</h2><p>三位同學班排前四，數學 91 分、理化 92 分都是班上最高，恭喜！</p><div class="posters n1"><a href="assets/results/talent-115-1-2.jpg" target="_blank" rel="noopener"><img src="assets/results/talent-115-1-2.jpg" alt="115-1 第二次段考 達人中學榮譽榜：三位同學班排前四，數學、理化最高 91、92 分" width="1080" height="1080"></a></div><p class="meta" style="text-align:center">點圖可放大查看</p></section>
+<section class="cwrap"><h2>各年級課程與上課時間</h2><div class="courses">
+      <div class="course c2">
+        <div class="course-top" style="background:linear-gradient(135deg,#5B3E94,#7A5BB3)">
+          <span class="gbadge" style="color:#5B3E94">七年級</span>
+          <div class="lv">TALENT 7</div>
+          <h3 class="serif">達人七年級</h3>
+        </div>
+        <div class="course-body">
+          <div class="fit"><b>適合：</b>達人女中七年級學生</div>
+          <p>國中數學從七年級開始變抽象，代數、方程式一步一步講清楚，跟上學校進度，段考穩穩拿分。</p>
+          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週二 18:00～21:00</td></tr></tbody></table>
+          <ul><li>跟著達人的進度上課，段考前加強複習</li><li>作業群組隨時問，小考成績回報家長</li><li>三位主任領軍，小班制照顧每個孩子</li></ul>
+          <div class="gold">七年級打好數學底子，國中三年都輕鬆</div>
+          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
+          <a class="cbtn" href="index.html?course=%E9%81%94%E4%BA%BA%E5%B0%88%E7%8F%AD#contact">預約這堂試聽 →</a>
+        </div>
+      </div>
+      <div class="course c2">
+        <div class="course-top" style="background:linear-gradient(135deg,#4A2F7E,#5B3E94)">
+          <span class="gbadge" style="color:#4A2F7E">八年級</span>
+          <div class="lv">TALENT 8</div>
+          <h3 class="serif">達人八年級</h3>
+        </div>
+        <div class="course-body">
+          <div class="fit"><b>適合：</b>達人女中八年級學生</div>
+          <p>八年級數學難度升級、理化正式登場，是國中最關鍵的一年。三位主任領軍，東立深耕多年的師資團隊一科一科帶你穩住。</p>
+          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週三 18:00～21:00</td></tr><tr><td><b>理化</b></td><td>週四 18:00～21:00</td></tr><tr><td><b>英文</b></td><td>週六 19:00～21:30</td></tr></tbody></table>
+          <ul><li>跟著達人的進度上課，段考前加強複習</li><li>作業群組隨時問，小考成績回報家長</li><li>三位主任領軍，小班制照顧每個孩子</li></ul>
+          <div class="gold">八年級是關鍵年，數學理化穩住，會考就穩了</div>
+          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
+          <a class="cbtn" href="index.html?course=%E9%81%94%E4%BA%BA%E5%B0%88%E7%8F%AD#contact">預約這堂試聽 →</a>
+        </div>
+      </div>
+</div></section>
 <section><h2>主任團隊</h2><ul><li><b>姜主任</b>（數學）國立臺灣師範大學數學碩士：「把數學教簡單，讓學生不害怕數學！」</li><li><b>胡主任</b>（數學）國立成功大學數學碩士：「我是東立最資深的數學老師，大學微積分也難不倒我！」</li><li><b>Rich 主任</b>（數學）國立政治大學學士：達人七年級數學由 Rich 主任親自授課。「給你最清楚的觀念，最扎實的訓練！」</li></ul></section>
 <section><h2>上課地點</h2><p>臺北市內湖區文德路240號2樓（霸味薑母鴨內湖旗艦店樓上）</p><ul><li>捷運文湖線文德站：約 450 公尺</li><li>內湖國中：約 290 公尺</li></ul><p class="meta"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ0X_N7lmrQjQRIAj0uYxi5Dg" style="color:var(--terra);text-decoration:underline">在 Google 地圖開啟 →</a></p></section>
-<section><h2>招收對象與上課時間</h2><p class="meta"><b>招收：</b>達人女中七、八年級學生<br><b>上課時間、費用：</b>歡迎<a href="https://lin.ee/MQ1MJJx" style="color:var(--terra);text-decoration:underline">加入東立 LINE 官方帳號</a>詢問，或來電 02-2627-1757</p></section>
+<section><h2>招收對象</h2><p class="meta"><b>招收：</b>達人女中七、八年級學生<br><b>學費與試聽：</b>歡迎<a href="https://lin.ee/MQ1MJJx" style="color:var(--terra);text-decoration:underline">加入東立 LINE 官方帳號</a>詢問，或來電 02-2627-1757</p></section>
 </main>
 <div class="cta"><h2>想了解更多，或帶孩子來試聽？</h2><p>上課時間、費用和班級安排，歡迎直接詢問主任。</p>
 <div class="row"><a class="b1" href="index.html#contact">預約試聽</a><a class="b2" href="https://lin.ee/MQ1MJJx" target="_blank" rel="noopener">LINE 詢問</a><a class="b3" href="tel:0226271757">撥打 02-2627-1757</a></div></div>

@@ -44,10 +44,6 @@ main ul,main ol{padding-left:1.3em}
 main li{margin:4px 0}
 main li::marker{color:var(--terra)}
 .meta{font-size:14px;color:var(--ink2)}
-.hon{width:100%;border-collapse:collapse;font-size:15px}
-.hon th,.hon td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
-.hon th{color:var(--terra);font-weight:700;font-size:13px;letter-spacing:.1em}
-.hon tr:nth-child(2) td,.hon tr:nth-child(3) td,.hon tr:nth-child(4) td{font-weight:700}
 .meta b{color:var(--ink)}
 article.post{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:34px 32px;margin:18px 0}
 article.post .cat{color:var(--terra);font-weight:700;font-size:13px;letter-spacing:.15em}
@@ -56,6 +52,29 @@ article.post .date{font-size:13px;color:var(--muted);margin-bottom:18px}
 article.post h2{font-size:21px;margin:26px 0 8px}
 article.post p{margin:10px 0}
 article.post a{color:var(--terra);text-decoration:underline}
+.posters{display:grid;gap:14px;margin:14px 0 6px}
+.posters.n1{max-width:640px;margin:14px auto 6px}
+.posters.n3{grid-template-columns:repeat(3,1fr)}
+.posters img{display:block;width:100%;height:auto;border-radius:12px}
+.posters span{display:block;text-align:center;font-weight:700;font-size:14px;color:var(--terra);margin-top:6px}
+main section.cwrap{background:none;border:0;padding:8px 0}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.course{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.course-top{padding:24px 24px 18px;color:#fff}
+.course-top .lv{font-size:13px;opacity:.9;letter-spacing:.1em}
+.course-top h3{font-family:"Noto Serif TC",serif;font-size:23px;line-height:1.4}
+.gbadge{display:inline-block;background:#fff;font-weight:900;font-size:14px;padding:3px 14px;border-radius:999px;margin-bottom:8px;letter-spacing:.08em}
+.course-body{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column;font-size:15px}
+.course-body p{color:var(--ink2);margin-bottom:12px}
+.course-body ul{margin-bottom:14px;flex:1}
+.course-meta{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+.linetxt{color:#06A04A;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.fit{font-size:14px;color:var(--terra-d);background:var(--sand);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.gold{background:#FDF3DC;color:#8A5A12;font-weight:700;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.6}
+.cbtn{margin-top:14px;align-self:flex-start;background:var(--terra);color:#fff;padding:9px 20px;border-radius:999px;font-size:14px;font-weight:700}
+.sched{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sched th{background:var(--sand);color:var(--terra-d);text-align:left;padding:7px 10px;font-size:13px}
+.sched td{padding:8px 10px;border-top:1px solid var(--line)}
 .cta{background:var(--sand);border-radius:var(--r);padding:28px;text-align:center;margin:26px 0}
 .cta h2{font-size:22px}
 .cta p{color:var(--ink2);margin:6px 0 16px}
@@ -74,7 +93,7 @@ footer a{color:#fff;text-decoration:underline}
 .fabs{position:fixed;right:18px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:12px}
 .fab{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(60,40,20,.45);color:#fff;font-weight:700;font-size:13px}
 .fab-tel{background:var(--terra)}.fab-line{background:#06C755}.fab-book{background:var(--sage)}
-@media (max-width:760px){.nav nav{display:none}.hero h1{font-size:26px}.hero{padding:26px 22px}main section,article.post{padding:22px 20px}article.post h1{font-size:24px}.fab{width:46px;height:46px}}
+@media (max-width:760px){.courses{grid-template-columns:1fr}.posters.n3{grid-template-columns:1fr 1fr}.posters.n3 a:first-child{grid-column:1/-1}.nav nav{display:none}.hero h1{font-size:26px}.hero{padding:26px 22px}main section,article.post{padding:22px 20px}article.post h1{font-size:24px}.fab{width:46px;height:46px}}
 </style>
 <script type="application/ld+json">
 {
@@ -210,14 +229,95 @@ footer a{color:#fff;text-decoration:underline}
 <div class="crumb"><a href="index.html">首頁</a> › <a href="index.html#courses">課程介紹</a> › 薇閣專班</div>
 <div class="hero" style="background:linear-gradient(135deg,#C8643B,#D9824F)"><div class="lv">WEGO</div><h1>薇閣專班</h1><p>給薇閣國中、高中的學生。進度跟著學校走，複習照薇閣段考的出題方式準備。達人女中另有<a href="talent.html" style="color:#fff;text-decoration:underline">達人專班</a>。</p></div>
 <main>
+<section><h2>115-1 薇閣第一次段考榮譽榜</h2><p><b>13 位同學校排前 100 名</b>，其中九年級 <b>3 位校排前 10</b>，恭喜！</p><div class="posters n3"><a href="assets/results/wego-115-1-1-rank.jpg" target="_blank" rel="noopener"><img src="assets/results/wego-115-1-1-rank.jpg" alt="115-1 薇閣第一次段考國中榮譽榜：校排榜前 100 名" width="1302" height="1846"><span>校排前 100 名</span></a><a href="assets/results/wego-115-1-1-subjects.jpg" target="_blank" rel="noopener"><img src="assets/results/wego-115-1-1-subjects.jpg" alt="115-1 薇閣第一次段考國中榮譽榜：國文、英文、數學、自然科高分名單" width="1302" height="1846"><span>國英數・自然</span></a><a href="assets/results/wego-115-1-1-social.jpg" target="_blank" rel="noopener"><img src="assets/results/wego-115-1-1-social.jpg" alt="115-1 薇閣第一次段考國中榮譽榜：社會科高分名單" width="1302" height="1846"><span>社會科</span></a></div><p class="meta" style="text-align:center">點圖可放大查看</p></section>
+<section class="cwrap"><h2>各年級課程與上課時間</h2><div class="courses">
+      <div class="course c2">
+        <div class="course-top" style="background:linear-gradient(135deg,#C8643B,#D9824F)">
+          <span class="gbadge" style="color:#C8643B">七年級</span>
+          <div class="lv">WEGO 7</div>
+          <h3 class="serif">薇閣七年級</h3>
+        </div>
+        <div class="course-body">
+          <div class="fit"><b>適合：</b>薇閣國中七年級學生</div>
+          <p>剛上薇閣，進度快、要求高。數學、國文、生物跟著薇閣進度走，第一年就把讀書節奏建立起來。</p>
+          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週六 13:00～16:00</td></tr><tr><td><b>國文</b></td><td>週六 16:00～18:30</td></tr><tr><td><b>生物</b></td><td>週六 19:00～21:30</td></tr></tbody></table>
+          <ul><li>進度跟著薇閣走，照薇閣段考出題方式複習</li><li>段考前加開考前衝刺班（含社會、地科）</li><li>班級群組，寫作業卡住隨時問</li></ul>
+          <div class="gold">薇閣第一年站穩，後面兩年就輕鬆</div>
+          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
+          <a class="cbtn" href="index.html?course=%E8%96%87%E9%96%A3%E5%B0%88%E7%8F%AD#contact">預約這堂試聽 →</a>
+        </div>
+      </div>
+      <div class="course c2">
+        <div class="course-top" style="background:linear-gradient(135deg,#C8643B,#D9824F)">
+          <span class="gbadge" style="color:#C8643B">八年級</span>
+          <div class="lv">WEGO 8</div>
+          <h3 class="serif">薇閣八年級</h3>
+        </div>
+        <div class="course-body">
+          <div class="fit"><b>適合：</b>薇閣國中八年級學生</div>
+          <p>理化登場、數學加深，八年級是直升成績的關鍵。照薇閣段考出題方式準備，每次段考都穩穩拿分。</p>
+          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>理化</b></td><td>週日 9:00～12:00</td></tr><tr><td><b>數學</b></td><td>週日 13:00～16:00</td></tr><tr><td><b>國文</b></td><td>週六 13:00～15:30</td></tr></tbody></table>
+          <ul><li>進度跟著薇閣走，照薇閣段考出題方式複習</li><li>段考前加開考前衝刺班（含社會、地科）</li><li>班級群組，寫作業卡住隨時問</li></ul>
+          <div class="gold">跟著薇閣的進度走，考前把出題方向練熟</div>
+          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
+          <a class="cbtn" href="index.html?course=%E8%96%87%E9%96%A3%E5%B0%88%E7%8F%AD#contact">預約這堂試聽 →</a>
+        </div>
+      </div>
+      <div class="course c2">
+        <div class="course-top" style="background:linear-gradient(135deg,#A84E2A,#C8643B)">
+          <span class="gbadge" style="color:#A84E2A">九年級</span>
+          <div class="lv">GRADE 9 DIRECT</div>
+          <h3 class="serif">薇閣九年級直升班</h3>
+        </div>
+        <div class="course-body">
+          <div class="fit"><b>適合：</b>直升薇閣高中、想提早接上高一課程的九年級生</div>
+          <p>薇閣九下就開始上高一的課，物化拆科加深、數學難度大躍進。先把節奏穩住，高一才不吃力。</p>
+          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>化學</b></td><td>週六 13:00～15:30</td></tr><tr><td><b>物理</b></td><td>週六 15:30～18:00</td></tr><tr><td><b>國文</b></td><td>週日 9:00～12:00</td></tr><tr><td><b>數學</b></td><td>週日 13:00～16:00</td></tr></tbody></table>
+          <ul><li>專屬進度，緊扣薇閣校內課程</li><li>段考前另加開社會科複習</li><li>群組解題，卡關立即線上解答</li></ul>
+          <div class="gold">九下先接上高一，開學不手忙腳亂</div>
+          <div class="course-meta">1/23（六）正式開課・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
+          <a class="cbtn" href="index.html?course=%E4%B9%9D%E5%B9%B4%E7%B4%9A%E7%9B%B4%E5%8D%87%E7%8F%AD#contact">預約這堂試聽 →</a>
+        </div>
+      </div>
+      <div class="course c2">
+        <div class="course-top" style="background:linear-gradient(135deg,#C8643B,#D9824F)">
+          <span class="gbadge" style="color:#C8643B">高一</span>
+          <div class="lv">WEGO SHS 1</div>
+          <h3 class="serif">薇閣高一</h3>
+        </div>
+        <div class="course-body">
+          <div class="fit"><b>適合：</b>薇閣高中一年級學生</div>
+          <p>高一課程科目多、份量重。數學、物理、化學、英文、國文跟著薇閣進度，段考前重點衝刺。</p>
+          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週日 9:00～12:00</td></tr><tr><td><b>化學</b></td><td>週日 13:00～15:00</td></tr><tr><td><b>物理</b></td><td>週日 15:00～17:00</td></tr><tr><td><b>英文</b></td><td>週四 19:00～21:30</td></tr><tr><td><b>國文</b></td><td>週六 19:00～21:30</td></tr></tbody></table>
+          <ul><li>進度跟著薇閣走，照薇閣段考出題方式複習</li><li>段考前加開考前衝刺班（含社會、地科）</li><li>班級群組，寫作業卡住隨時問</li></ul>
+          <div class="gold">高一跟上薇閣節奏，高中三年穩穩走</div>
+          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
+          <a class="cbtn" href="index.html?course=%E8%96%87%E9%96%A3%E5%B0%88%E7%8F%AD#contact">預約這堂試聽 →</a>
+        </div>
+      </div>
+      <div class="course c2">
+        <div class="course-top" style="background:linear-gradient(135deg,#C8643B,#D9824F)">
+          <span class="gbadge" style="color:#C8643B">高二</span>
+          <div class="lv">WEGO SHS 2</div>
+          <h3 class="serif">薇閣高二</h3>
+        </div>
+        <div class="course-body">
+          <div class="fit"><b>適合：</b>薇閣高中二年級學生</div>
+          <p>數學、物理、化學進入高中最難的範圍，觀念加深、題型變多，一步一步帶到能獨立解題。</p>
+          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週六 9:00～12:00</td></tr><tr><td><b>物理</b></td><td>週六 13:00～15:30</td></tr><tr><td><b>化學</b></td><td>週六 15:30～18:00</td></tr></tbody></table>
+          <ul><li>進度跟著薇閣走，照薇閣段考出題方式複習</li><li>段考前加開考前衝刺班（含社會、地科）</li><li>班級群組，寫作業卡住隨時問</li></ul>
+          <div class="gold">高二把數理拉上來，學測、分科都有底氣</div>
+          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
+          <a class="cbtn" href="index.html?course=%E8%96%87%E9%96%A3%E5%B0%88%E7%8F%AD#contact">預約這堂試聽 →</a>
+        </div>
+      </div>
+</div></section>
 <section><h2>上課內容</h2><ul><li>國中數學、理化、社會段考複習</li><li>高中數學、物理、化學</li><li>九年級直升／升高一先修</li><li>段考考前衝刺班（含社會、地科）</li><li>班級專屬群組，回家寫作業卡關可以直接問老師</li></ul></section>
 <section><h2>段考考前衝刺班</h2><p>每次薇閣段考前開課，重點放在社會科：考前把重點統整成筆記講義，用薇閣歷屆試題實戰演練，課後在專屬群組解題。社會科拿穩了，校排就有進步空間。</p></section>
 <section><h2>主任團隊</h2><ul><li><b>姜主任</b>（數學）國立臺灣師範大學數學碩士：「把數學教簡單，讓學生不害怕數學！」</li><li><b>胡主任</b>（數學）國立成功大學數學碩士：「我是東立最資深的數學老師，大學微積分也難不倒我！」</li><li><b>Rich 主任</b>（社會）國立政治大學學士：「文科是我的強項，給我六小時，幫你拿到段考社會科 300 分！」</li></ul></section>
-<section><h2>115-1 薇閣第一次段考成果</h2><p>這次段考，東立有 <b>13 位同學擠進薇閣校排前 100 名</b>，其中九年級 <b>3 位校排前 10</b>：李○庭校排第 1 名、蕭○甯第 4 名、王○程第 8 名。</p><p><b>滿分</b>：李○庭生物、理化 100 分；王○程數學、理化 100 分；張○嘉理化、地科 100 分。</p><p><b>各科高分</b>：國文最高 98 分、英文最高 97 分，數學有 5 位同學 91 分以上；譚○陞、林○妡的數學比全年級平均高出 15 分。</p></section>
-<section><h2>校排前 100 名的東立同學（115-1 第一次段考）</h2><table class="hon"><tr><th>年級</th><th>姓名</th><th>校排</th></tr><tr><td>薇九</td><td>李○庭</td><td>第 1 名</td></tr><tr><td>薇九</td><td>蕭○甯</td><td>第 4 名</td></tr><tr><td>薇九</td><td>王○程</td><td>第 8 名</td></tr><tr><td>薇九</td><td>張○嘉</td><td>第 14 名</td></tr><tr><td>薇八</td><td>黃○睿</td><td>第 54 名</td></tr><tr><td>薇九</td><td>曾○傑</td><td>第 62 名</td></tr><tr><td>薇九</td><td>譚○榮</td><td>第 64 名</td></tr><tr><td>薇八</td><td>林○妡</td><td>第 70 名</td></tr><tr><td>薇八</td><td>曾○芳</td><td>第 83 名</td></tr><tr><td>薇九</td><td>簡○彤</td><td>第 87 名</td></tr><tr><td>薇八</td><td>譚○陞</td><td>第 90 名</td></tr><tr><td>薇八</td><td>周○宸</td><td>第 96 名</td></tr><tr><td>薇八</td><td>姚○菲</td><td>第 100 名</td></tr></table><p class="meta" style="margin-top:8px">資料來源：東立 Facebook 粉絲專頁 115 學年度第 1 學期第一次段考國中榮譽榜。為保護學生隱私，姓名以 ○ 代替。</p></section>
 <section><h2>115 年九年級第一次模擬考</h2><p>暑假的努力有了回報：<b>20 位同學達 28 級分以上</b>。各科拿到 A 以上的比例：國文 93.8%、社會 91.3%、自然 84.2%、數學 83.3%、英文 83.3%。</p><p>九年級上學期是薇閣直升成績採計的最後一個學期，也是比重最高的一學期，段考、模擬考都會列入。東立配合薇閣進度安排九年級課程，模擬考前整理重點、考後檢討錯題。</p></section>
 <section><h2>上課地點</h2><p>臺北市內湖區文德路240號2樓（霸味薑母鴨內湖旗艦店樓上）</p><ul><li>捷運文湖線文德站：約 450 公尺</li><li>內湖國中：約 290 公尺</li></ul><p class="meta"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ0X_N7lmrQjQRIAj0uYxi5Dg" style="color:var(--terra);text-decoration:underline">在 Google 地圖開啟 →</a></p></section>
-<section><h2>招收對象與上課時間</h2><p class="meta"><b>招收：</b>薇閣國中、高中學生（達人女中另有達人專班）<br><b>上課時間、費用：</b>歡迎<a href="https://lin.ee/MQ1MJJx" style="color:var(--terra);text-decoration:underline">加入東立 LINE 官方帳號</a>詢問，或來電 02-2627-1757</p></section>
+<section><h2>招收對象</h2><p class="meta"><b>招收：</b>薇閣國中、高中學生（達人女中另有達人專班）<br><b>學費與試聽：</b>歡迎<a href="https://lin.ee/MQ1MJJx" style="color:var(--terra);text-decoration:underline">加入東立 LINE 官方帳號</a>詢問，或來電 02-2627-1757</p></section>
 </main>
 <div class="cta"><h2>想了解更多，或帶孩子來試聽？</h2><p>上課時間、費用和班級安排，歡迎直接詢問主任。</p>
 <div class="row"><a class="b1" href="index.html#contact">預約試聽</a><a class="b2" href="https://lin.ee/MQ1MJJx" target="_blank" rel="noopener">LINE 詢問</a><a class="b3" href="tel:0226271757">撥打 02-2627-1757</a></div></div>

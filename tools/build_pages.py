@@ -62,6 +62,12 @@ COURSES = [
         title="薇閣專班｜內湖東立文理補習班・薇閣國中高中段考複習",
         desc="東立薇閣專班：給薇閣國中、高中學生，進度跟著學校走，照薇閣段考出題方式複習。國中數學、理化、社會，高中數學、物理、化學，九年級直升與段考考前衝刺班。",
         lead="給薇閣國中、高中的學生。進度跟著學校走，複習照薇閣段考的出題方式準備。達人女中另有<a href=\"talent.html\" style=\"color:#fff;text-decoration:underline\">達人專班</a>。",
+        cards="wego",
+        honor=dict(h="115-1 薇閣第一次段考榮譽榜",
+                   imgs=[("assets/results/wego-115-1-1-rank.jpg", 1302, 1846, "115-1 薇閣第一次段考國中榮譽榜：校排榜前 100 名", "校排前 100 名"),
+                         ("assets/results/wego-115-1-1-subjects.jpg", 1302, 1846, "115-1 薇閣第一次段考國中榮譽榜：國文、英文、數學、自然科高分名單", "國英數・自然"),
+                         ("assets/results/wego-115-1-1-social.jpg", 1302, 1846, "115-1 薇閣第一次段考國中榮譽榜：社會科高分名單", "社會科")],
+                   p="<b>13 位同學校排前 100 名</b>，其中九年級 <b>3 位校排前 10</b>，恭喜！"),
         sections=[
             ("上課內容", "ul", [
                 "國中數學、理化、社會段考複習",
@@ -78,18 +84,6 @@ COURSES = [
                 "<b>胡主任</b>（數學）國立成功大學數學碩士：「我是東立最資深的數學老師，大學微積分也難不倒我！」",
                 "<b>Rich 主任</b>（社會）國立政治大學學士：「文科是我的強項，給我六小時，幫你拿到段考社會科 300 分！」",
             ]),
-            ("115-1 薇閣第一次段考成果", "p", [
-                "這次段考，東立有 <b>13 位同學擠進薇閣校排前 100 名</b>，其中九年級 <b>3 位校排前 10</b>：李○庭校排第 1 名、蕭○甯第 4 名、王○程第 8 名。",
-                "<b>滿分</b>：李○庭生物、理化 100 分；王○程數學、理化 100 分；張○嘉理化、地科 100 分。",
-                "<b>各科高分</b>：國文最高 98 分、英文最高 97 分，數學有 5 位同學 91 分以上；譚○陞、林○妡的數學比全年級平均高出 15 分。",
-            ]),
-            ("校排前 100 名的東立同學（115-1 第一次段考）", "table", [
-                ("薇九", "李○庭", "第 1 名"), ("薇九", "蕭○甯", "第 4 名"), ("薇九", "王○程", "第 8 名"),
-                ("薇九", "張○嘉", "第 14 名"), ("薇八", "黃○睿", "第 54 名"), ("薇九", "曾○傑", "第 62 名"),
-                ("薇九", "譚○榮", "第 64 名"), ("薇八", "林○妡", "第 70 名"), ("薇八", "曾○芳", "第 83 名"),
-                ("薇九", "簡○彤", "第 87 名"), ("薇八", "譚○陞", "第 90 名"), ("薇八", "周○宸", "第 96 名"),
-                ("薇八", "姚○菲", "第 100 名"),
-            ]),
             ("115 年九年級第一次模擬考", "p", [
                 "暑假的努力有了回報：<b>20 位同學達 28 級分以上</b>。各科拿到 A 以上的比例：國文 93.8%、社會 91.3%、自然 84.2%、數學 83.3%、英文 83.3%。",
                 "九年級上學期是薇閣直升成績採計的最後一個學期，也是比重最高的一學期，段考、模擬考都會列入。東立配合薇閣進度安排九年級課程，模擬考前整理重點、考後檢討錯題。",
@@ -104,23 +98,11 @@ COURSES = [
         title="達人專班｜內湖東立文理補習班・達人女中數學理化英文",
         desc="東立達人專班：給達人女中七、八年級學生。七年級數學週二 18:00～21:00；八年級數學週三、理化週四 18:00～21:00，英文週六 19:00～21:30。跟著學校進度，段考前加強複習，三位主任領軍。",
         lead="給達人女中的國中生。平日晚上上課，跟著學校進度，段考前加強複習。三位主任領軍，小班制照顧每一個孩子。",
-        honor=dict(h="115-1 第二次段考榮譽榜", img="assets/results/talent-115-1-2.jpg",
-                   alt="115-1 第二次段考 達人中學榮譽榜：三位同學班排前四，數學、理化最高 91、92 分",
+        cards="talent",
+        honor=dict(h="115-1 第二次段考榮譽榜",
+                   imgs=[("assets/results/talent-115-1-2.jpg", 1080, 1080, "115-1 第二次段考 達人中學榮譽榜：三位同學班排前四，數學、理化最高 91、92 分", "")],
                    p="三位同學班排前四，數學 91 分、理化 92 分都是班上最高，恭喜！"),
         sections=[
-            ("七年級上課時間", "ul", [
-                "數學：週二 18:00～21:00",
-            ]),
-            ("八年級上課時間", "ul", [
-                "數學：週三 18:00～21:00",
-                "理化：週四 18:00～21:00",
-                "英文：週六 19:00～21:30",
-            ]),
-            ("上課方式", "ul", [
-                "跟著學校進度上課，段考前加強複習",
-                "作業群組隨時問，小考成績回報家長",
-                "小班制，老師看得到每個孩子",
-            ]),
             ("主任團隊", "ul", [
                 "<b>姜主任</b>（數學）國立臺灣師範大學數學碩士：「把數學教簡單，讓學生不害怕數學！」",
                 "<b>胡主任</b>（數學）國立成功大學數學碩士：「我是東立最資深的數學老師，大學微積分也難不倒我！」",
@@ -136,6 +118,7 @@ COURSES = [
         title="小六升私中課程｜內湖東立文理補習班・薇閣延平達人東山華興入學考",
         desc="東立小六升私中課程：小五、小六準備薇閣、延平、達人、東山、華興等私中入學考。國文、數學、英文，週六上正課，週二數學輔導、週四國文輔導（17:00～19:00），搭配升私中模擬測驗與寒假七天特訓班。",
         lead="小五、小六準備考私中，像是薇閣、延平、達人、東山、華興的入學考。私中考題範圍廣、題型靈活，孩子需要有系統地理解和應用。週六上正課，週二數學輔導、週四國文輔導（17:00～19:00），一步一步累積實力。",
+        cards="prep",
         sections=[
             ("三科怎麼準備", "ul", [
                 "數學：系統整理常考題型，練習看出題目從哪裡下手",
@@ -152,6 +135,23 @@ COURSES = [
         ],
         audience="小五、小六",
         related=["private-school-math", "winter-camp"],
+    ),
+    dict(
+        slug="public-school", name="公立國高中", en="PUBLIC SCHOOL",
+        color="#2F4A7E,#3E5A94",
+        title="公立國中・高中班｜內湖東立文理補習班・麗山國中內湖國中數學理化英文",
+        desc="東立公立國高中課程：公立七年級數學、八年級數學理化英文平日班，九年級會考衝刺菁英班，公立高一菁英班。給麗山國中、內湖國中等公立學校學生，跟著學校進度，段考前加強複習，三位主任領軍。",
+        lead="給麗山國中、內湖國中等公立國中，以及公立高一的學生。跟著學校進度上課，段考前加強複習。三位主任領軍，小班制照顧每一個孩子。",
+        cards="pub",
+        sections=[
+            ("主任團隊", "ul", [
+                "<b>姜主任</b>（數學）國立臺灣師範大學數學碩士：「把數學教簡單，讓學生不害怕數學！」",
+                "<b>胡主任</b>（數學）國立成功大學數學碩士：「我是東立最資深的數學老師，大學微積分也難不倒我！」",
+                "<b>Rich 主任</b>（數學・社會）國立政治大學學士：「給你最清楚的觀念，最扎實的訓練！」",
+            ]),
+        ],
+        audience="公立國中七到九年級、公立高一學生",
+        related=["night-study", "talent"],
     ),
     dict(
         slug="night-study", name="匡衡計畫・夜自習", en="NIGHT STUDY",
@@ -296,10 +296,6 @@ main ul,main ol{padding-left:1.3em}
 main li{margin:4px 0}
 main li::marker{color:var(--terra)}
 .meta{font-size:14px;color:var(--ink2)}
-.hon{width:100%;border-collapse:collapse;font-size:15px}
-.hon th,.hon td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
-.hon th{color:var(--terra);font-weight:700;font-size:13px;letter-spacing:.1em}
-.hon tr:nth-child(2) td,.hon tr:nth-child(3) td,.hon tr:nth-child(4) td{font-weight:700}
 .meta b{color:var(--ink)}
 article.post{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:34px 32px;margin:18px 0}
 article.post .cat{color:var(--terra);font-weight:700;font-size:13px;letter-spacing:.15em}
@@ -308,6 +304,29 @@ article.post .date{font-size:13px;color:var(--muted);margin-bottom:18px}
 article.post h2{font-size:21px;margin:26px 0 8px}
 article.post p{margin:10px 0}
 article.post a{color:var(--terra);text-decoration:underline}
+.posters{display:grid;gap:14px;margin:14px 0 6px}
+.posters.n1{max-width:640px;margin:14px auto 6px}
+.posters.n3{grid-template-columns:repeat(3,1fr)}
+.posters img{display:block;width:100%;height:auto;border-radius:12px}
+.posters span{display:block;text-align:center;font-weight:700;font-size:14px;color:var(--terra);margin-top:6px}
+main section.cwrap{background:none;border:0;padding:8px 0}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.course{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.course-top{padding:24px 24px 18px;color:#fff}
+.course-top .lv{font-size:13px;opacity:.9;letter-spacing:.1em}
+.course-top h3{font-family:"Noto Serif TC",serif;font-size:23px;line-height:1.4}
+.gbadge{display:inline-block;background:#fff;font-weight:900;font-size:14px;padding:3px 14px;border-radius:999px;margin-bottom:8px;letter-spacing:.08em}
+.course-body{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column;font-size:15px}
+.course-body p{color:var(--ink2);margin-bottom:12px}
+.course-body ul{margin-bottom:14px;flex:1}
+.course-meta{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+.linetxt{color:#06A04A;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.fit{font-size:14px;color:var(--terra-d);background:var(--sand);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.gold{background:#FDF3DC;color:#8A5A12;font-weight:700;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.6}
+.cbtn{margin-top:14px;align-self:flex-start;background:var(--terra);color:#fff;padding:9px 20px;border-radius:999px;font-size:14px;font-weight:700}
+.sched{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sched th{background:var(--sand);color:var(--terra-d);text-align:left;padding:7px 10px;font-size:13px}
+.sched td{padding:8px 10px;border-top:1px solid var(--line)}
 .cta{background:var(--sand);border-radius:var(--r);padding:28px;text-align:center;margin:26px 0}
 .cta h2{font-size:22px}
 .cta p{color:var(--ink2);margin:6px 0 16px}
@@ -326,7 +345,7 @@ footer a{color:#fff;text-decoration:underline}
 .fabs{position:fixed;right:18px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:12px}
 .fab{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(60,40,20,.45);color:#fff;font-weight:700;font-size:13px}
 .fab-tel{background:var(--terra)}.fab-line{background:#06C755}.fab-book{background:var(--sage)}
-@media (max-width:760px){.nav nav{display:none}.hero h1{font-size:26px}.hero{padding:26px 22px}main section,article.post{padding:22px 20px}article.post h1{font-size:24px}.fab{width:46px;height:46px}}
+@media (max-width:760px){.courses{grid-template-columns:1fr}.posters.n3{grid-template-columns:1fr 1fr}.posters.n3 a:first-child{grid-column:1/-1}.nav nav{display:none}.hero h1{font-size:26px}.hero{padding:26px 22px}main section,article.post{padding:22px 20px}article.post h1{font-size:24px}.fab{width:46px;height:46px}}
 """
 
 FABS = f"""<div class="fabs">
@@ -408,19 +427,18 @@ def build():
         secs = ""
         if c.get("honor"):   # 榮譽榜圖片，放在課程頁最上面
             o = c["honor"]
-            secs += (f'<section><h2>{o["h"]}</h2><p>{o["p"]}</p><a href="{o["img"]}" target="_blank" rel="noopener">'
-                     f'<img src="{o["img"]}" alt="{o["alt"]}" width="1080" height="1080" style="display:block;width:100%;max-width:640px;height:auto;margin:14px auto 0;border-radius:14px"></a>'
-                     f'<p class="meta" style="text-align:center">點圖可放大查看</p></section>\n')
+            figs = "".join(f'<a href="{src}" target="_blank" rel="noopener"><img src="{src}" alt="{alt}" width="{w}" height="{ht}">' + (f"<span>{cap}</span>" if cap else "") + "</a>" for src, w, ht, alt, cap in o["imgs"])
+            secs += f'<section><h2>{o["h"]}</h2><p>{o["p"]}</p><div class="posters n{len(o["imgs"])}">{figs}</div><p class="meta" style="text-align:center">點圖可放大查看</p></section>\n'
+        if c.get("cards"):   # 各年級課程卡片（上課時間、預約試聽），內容在 tools/cards/*.html
+            secs += '<section class="cwrap"><h2>各年級課程與上課時間</h2><div class="courses">\n' + open(f"tools/cards/{c['cards']}.html", encoding="utf-8").read() + "</div></section>\n"
         for h, kind, items in c["sections"]:
             if kind == "ul":
                 inner = "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
-            elif kind == "table":
-                inner = '<table class="hon"><tr><th>年級</th><th>姓名</th><th>校排</th></tr>' + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in items) + '</table><p class="meta" style="margin-top:8px">資料來源：東立 Facebook 粉絲專頁 115 學年度第 1 學期第一次段考國中榮譽榜。為保護學生隱私，姓名以 ○ 代替。</p>'
             else:
                 inner = "".join(f"<p>{x}</p>" for x in items)
             secs += f"<section><h2>{h}</h2>{inner}</section>\n"
         secs += f'<section><h2>上課地點</h2><p>{ADDRESS}（霸味薑母鴨內湖旗艦店樓上）</p><ul><li>捷運文湖線文德站：約 450 公尺</li><li>內湖國中：約 290 公尺</li></ul><p class="meta"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ0X_N7lmrQjQRIAj0uYxi5Dg" style="color:var(--terra);text-decoration:underline">在 Google 地圖開啟 →</a></p></section>\n'
-        secs += f'<section><h2>招收對象與上課時間</h2><p class="meta"><b>招收：</b>{c["audience"]}<br><b>上課時間、費用：</b>歡迎<a href="{LINE}" style="color:var(--terra);text-decoration:underline">加入東立 LINE 官方帳號</a>詢問，或來電 {TEL}</p></section>'
+        secs += f'<section><h2>{"招收對象" if c.get("cards") else "招收對象與上課時間"}</h2><p class="meta"><b>招收：</b>{c["audience"]}<br><b>{"學費與試聽" if c.get("cards") else "上課時間、費用"}：</b>歡迎<a href="{LINE}" style="color:var(--terra);text-decoration:underline">加入東立 LINE 官方帳號</a>詢問，或來電 {TEL}</p></section>'
         a, b = c["color"].split(",")
         body = f"""<div class="crumb"><a href="{{root}}index.html">首頁</a> › <a href="{{root}}index.html#courses">課程介紹</a> › {c['name']}</div>
 <div class="hero" style="background:linear-gradient(135deg,{a},{b})"><div class="lv">{c['en']}</div><h1>{c['name']}</h1><p>{c['lead']}</p></div>

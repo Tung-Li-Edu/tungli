@@ -454,11 +454,14 @@ br.m{display:none}
 .sched td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
 .sched td small{display:block;font-size:12px;color:var(--muted)}
 .sched td:nth-child(-n+2),.sched th:nth-child(-n+2){white-space:nowrap}.sched td,.sched th{padding-left:8px;padding-right:8px}
-.ctabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 26px}
-.ctab{font:inherit;font-weight:700;font-size:16px;padding:10px 24px;border-radius:999px;border:2px solid var(--terra);background:var(--paper);color:var(--terra);cursor:pointer}
-.ctab.on{background:var(--terra);color:#fff}
-#cgrid .course[hidden]{display:none}
-@media(max-width:480px){.ctabs{gap:6px}.ctab{padding:8px 13px;font-size:15px}}
+.centry{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.centry a{display:flex;flex-direction:column;color:#fff;border-radius:22px;padding:26px 24px;transition:.25s}
+.centry a:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(120,70,30,.6)}
+.centry small{font-size:12px;letter-spacing:.1em;opacity:.9}
+.centry b{font-size:27px;font-weight:900;line-height:1.4;margin:2px 0 6px}
+.centry span{font-size:14px;line-height:1.6;flex:1}
+.centry em{font-style:normal;font-weight:700;font-size:14px;margin-top:16px;align-self:flex-start;background:rgba(255,255,255,.2);border-radius:999px;padding:6px 14px}
+@media(max-width:900px){.centry{grid-template-columns:1fr 1fr;gap:12px}.centry a{padding:20px 16px;border-radius:18px}.centry b{font-size:22px}.centry em{font-size:13px;padding:5px 11px}}
 .ncard.wide{grid-column:1/-1;display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start}
 .ncard.wide .ndm{margin:0}
 .ncard.wide .nbody{display:flex;flex-direction:column}
@@ -655,234 +658,13 @@ br.m{display:none}
     <div class="sec-head">
       <div class="tag">COURSES</div>
       <h2>課程介紹</h2>
-      <p>點選分類，找到適合孩子的班，每堂課都可以先預約試聽。</p>
+      <p>點選分類，看各年級的上課時間，每堂課都可以先預約試聽。</p>
     </div>
-    <div class="ctabs" role="tablist" aria-label="課程分類"><button type="button" class="ctab on" data-cat="wego">薇閣專班</button><a class="ctab" href="talent.html">達人專班</a><button type="button" class="ctab" data-cat="prep">升私中</button><button type="button" class="ctab" data-cat="pub">公立國高中</button></div>
-    <div class="courses" id="cgrid">
-      <div class="course c2" data-cat="prep">
-        <div class="course-top" style="background:linear-gradient(135deg,#B8862F,#E0A94A)">
-          <span class="gbadge" style="color:#B8862F">小五</span>
-          <div class="lv">MATH 5</div>
-          <h3 class="serif">小五數學</h3>
-        </div>
-        <div class="course-body">
-          <div class="fit"><b>適合：</b>想把高年級數學學紮實、提早準備私中的小五生</div>
-          <p>把小五的數學觀念一個一個整理清楚，練習讀題、畫圖，計算又快又準。</p>
-          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週六 9:00～11:30</td></tr></tbody></table>
-          <ul><li>觀念建立：每個單元都講到真的懂</li><li>計算基礎：把粗心的地方練到穩</li><li>應用題：學會讀題、畫圖找方法</li></ul>
-          <div class="gold">小五把數學底子打穩，小六才有力氣衝私中</div>
-          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
-          <a class="cbtn" href="#contact" data-course="小五數學">預約這堂試聽 →</a>
-        </div>
-      </div>
-      <div class="course c2" data-cat="prep">
-        <div class="course-top" style="background:linear-gradient(135deg,#5E7A5A,#7E9A7A)">
-          <span class="gbadge" style="color:#5E7A5A">小五</span>
-          <div class="lv">CHINESE 5</div>
-          <h3 class="serif">小五升私中國文（超前部署）</h3>
-        </div>
-        <div class="course-body">
-          <div class="fit"><b>適合：</b>想提早準備私中國文、加強閱讀的小五生</div>
-          <p>私中國文考的是閱讀和累積，越早開始越輕鬆。小五先把閱讀理解和國學常識練起來。</p>
-          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>國文</b></td><td>週六 13:00～15:30</td></tr></tbody></table>
-          <ul><li>閱讀理解：長文章也讀得懂、抓得到重點</li><li>國學常識：私中常考的字詞、成語、文化常識</li><li>題型練習：熟悉私中國文的出題方式</li></ul>
-          <div class="gold">國文要慢慢累積，小五開始剛剛好</div>
-          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
-          <a class="cbtn" href="#contact" data-course="小五升私中國文">預約這堂試聽 →</a>
-        </div>
-      </div>
-      <div class="course c2" data-cat="prep">
-        <div class="course-top" style="background:linear-gradient(135deg,#7E9A7A,#97B293)">
-          <span class="gbadge" style="color:#7E9A7A">小六</span>
-          <div class="lv">PRIVATE SCHOOL PREP</div>
-          <h3 class="serif">小六升私中課程</h3>
-        </div>
-        <div class="course-body">
-          <div class="fit"><b>適合：</b>目標薇閣、延平、達人、東山、華興等私中的小六生</div>
-          <p>最後一年，國文、數學一起衝刺。週六上正課，平日再加數學、國文輔導，搭配模擬測驗看清楚落點。</p>
-          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週六 9:00～11:30</td></tr><tr><td><b>國文</b></td><td>週六 13:00～15:30</td></tr><tr><td><b>數學輔導</b></td><td>週二 17:00～19:00</td></tr><tr><td><b>國文輔導</b></td><td>週四 17:00～19:00</td></tr></tbody></table>
-          <ul><li>數學：整理常考題型，看出題目從哪裡下手</li><li>國文：閱讀理解、國學常識</li><li>升私中模擬測驗，附個人成績報告書</li></ul>
-          <div class="gold">最後一年，國數練到考場水準</div>
-          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a><br><a href="private-school.html" class="more-link">看完整介紹 →</a></div>
-          <a class="cbtn" href="#contact" data-course="小六升私中課程">預約這堂試聽 →</a>
-        </div>
-      </div>
-      <div class="course c2" data-cat="pub">
-        <div class="course-top" style="background:linear-gradient(135deg,#3E5A94,#5B78B3)">
-          <span class="gbadge" style="color:#3E5A94">七年級</span>
-          <div class="lv">PUBLIC JHS 7</div>
-          <h3 class="serif">公立七年級 平日數學班</h3>
-        </div>
-        <div class="course-body">
-          <div class="fit"><b>適合：</b>麗山國中、內湖國中等公立國中的七年級生</div>
-          <p>國中數學從七年級開始變抽象，代數、方程式一步一步講清楚，跟上學校進度，段考穩穩拿分。</p>
-          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週二 18:00～21:00</td></tr></tbody></table>
-          <ul><li>跟著學校進度上課，段考前加強複習</li><li>作業群組隨時問，小考成績回報家長</li><li>三位主任領軍，小班制照顧每個孩子</li></ul>
-          <div class="gold">七年級打好數學底子，國中三年都輕鬆</div>
-          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
-          <a class="cbtn" href="#contact" data-course="公立七年級數學">預約這堂試聽 →</a>
-        </div>
-      </div>
-      <div class="course c2" data-cat="wego">
-        <div class="course-top" style="background:linear-gradient(135deg,#C8643B,#D9824F)">
-          <span class="gbadge" style="color:#C8643B">七年級</span>
-          <div class="lv">WEGO 7</div>
-          <h3 class="serif">薇閣七年級</h3>
-        </div>
-        <div class="course-body">
-          <div class="fit"><b>適合：</b>薇閣國中七年級學生</div>
-          <p>剛上薇閣，進度快、要求高。數學、國文、生物跟著薇閣進度走，第一年就把讀書節奏建立起來。</p>
-          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週六 13:00～16:00</td></tr><tr><td><b>國文</b></td><td>週六 16:00～18:30</td></tr><tr><td><b>生物</b></td><td>週六 19:00～21:30</td></tr></tbody></table>
-          <ul><li>進度跟著薇閣走，照薇閣段考出題方式複習</li><li>段考前加開考前衝刺班（含社會、地科）</li><li>班級群組，寫作業卡住隨時問</li></ul>
-          <div class="gold">薇閣第一年站穩，後面兩年就輕鬆</div>
-          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a><br><a href="wego.html" class="more-link">看薇閣專班完整介紹 →</a></div>
-          <a class="cbtn" href="#contact" data-course="薇閣專班">預約這堂試聽 →</a>
-        </div>
-      </div>
-      <div class="course c2" data-cat="pub">
-        <div class="course-top" style="background:linear-gradient(135deg,#2F4A7E,#3E5A94)">
-          <span class="gbadge" style="color:#2F4A7E">八年級</span>
-          <div class="lv">PUBLIC JHS 8</div>
-          <h3 class="serif">公立八年級 平日班</h3>
-        </div>
-        <div class="course-body">
-          <div class="fit"><b>適合：</b>麗山國中、內湖國中等公立國中的八年級生</div>
-          <p>八年級數學難度升級、理化正式登場，是國中最關鍵的一年。三位主任領軍，東立深耕多年的師資團隊一科一科帶你穩住。</p>
-          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週三 18:00～21:00</td></tr><tr><td><b>理化</b></td><td>週四 18:00～21:00</td></tr><tr><td><b>英文</b></td><td>週六 19:00～21:30</td></tr></tbody></table>
-          <ul><li>跟著學校進度上課，段考前加強複習</li><li>作業群組隨時問，小考成績回報家長</li><li>三位主任領軍，小班制照顧每個孩子</li></ul>
-          <div class="gold">八年級是關鍵年，數學理化穩住，會考就穩了</div>
-          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
-          <a class="cbtn" href="#contact" data-course="公立八年級（數學／理化／英文）">預約這堂試聽 →</a>
-        </div>
-      </div>
-      <div class="course c2" data-cat="talent">
-        <div class="course-top" style="background:linear-gradient(135deg,#5B3E94,#7A5BB3)">
-          <span class="gbadge" style="color:#5B3E94">七年級</span>
-          <div class="lv">TALENT 7</div>
-          <h3 class="serif">達人七年級</h3>
-        </div>
-        <div class="course-body">
-          <div class="fit"><b>適合：</b>達人女中七年級學生</div>
-          <p>國中數學從七年級開始變抽象，代數、方程式一步一步講清楚，跟上學校進度，段考穩穩拿分。</p>
-          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週二 18:00～21:00</td></tr></tbody></table>
-          <ul><li>跟著達人的進度上課，段考前加強複習</li><li>作業群組隨時問，小考成績回報家長</li><li>三位主任領軍，小班制照顧每個孩子</li></ul>
-          <div class="gold">七年級打好數學底子，國中三年都輕鬆</div>
-          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a><br><a href="talent.html" class="more-link">看達人專班完整介紹 →</a></div>
-          <a class="cbtn" href="#contact" data-course="達人專班">預約這堂試聽 →</a>
-        </div>
-      </div>
-      <div class="course c2" data-cat="talent">
-        <div class="course-top" style="background:linear-gradient(135deg,#4A2F7E,#5B3E94)">
-          <span class="gbadge" style="color:#4A2F7E">八年級</span>
-          <div class="lv">TALENT 8</div>
-          <h3 class="serif">達人八年級</h3>
-        </div>
-        <div class="course-body">
-          <div class="fit"><b>適合：</b>達人女中八年級學生</div>
-          <p>八年級數學難度升級、理化正式登場，是國中最關鍵的一年。三位主任領軍，東立深耕多年的師資團隊一科一科帶你穩住。</p>
-          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週三 18:00～21:00</td></tr><tr><td><b>理化</b></td><td>週四 18:00～21:00</td></tr><tr><td><b>英文</b></td><td>週六 19:00～21:30</td></tr></tbody></table>
-          <ul><li>跟著達人的進度上課，段考前加強複習</li><li>作業群組隨時問，小考成績回報家長</li><li>三位主任領軍，小班制照顧每個孩子</li></ul>
-          <div class="gold">八年級是關鍵年，數學理化穩住，會考就穩了</div>
-          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a><br><a href="talent.html" class="more-link">看達人專班完整介紹 →</a></div>
-          <a class="cbtn" href="#contact" data-course="達人專班">預約這堂試聽 →</a>
-        </div>
-      </div>
-      <div class="course c2" data-cat="wego">
-        <div class="course-top" style="background:linear-gradient(135deg,#C8643B,#D9824F)">
-          <span class="gbadge" style="color:#C8643B">八年級</span>
-          <div class="lv">WEGO 8</div>
-          <h3 class="serif">薇閣八年級</h3>
-        </div>
-        <div class="course-body">
-          <div class="fit"><b>適合：</b>薇閣國中八年級學生</div>
-          <p>理化登場、數學加深，八年級是直升成績的關鍵。照薇閣段考出題方式準備，每次段考都穩穩拿分。</p>
-          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>理化</b></td><td>週日 9:00～12:00</td></tr><tr><td><b>數學</b></td><td>週日 13:00～16:00</td></tr><tr><td><b>國文</b></td><td>週六 13:00～15:30</td></tr></tbody></table>
-          <ul><li>進度跟著薇閣走，照薇閣段考出題方式複習</li><li>段考前加開考前衝刺班（含社會、地科）</li><li>班級群組，寫作業卡住隨時問</li></ul>
-          <div class="gold">跟著薇閣的進度走，考前把出題方向練熟</div>
-          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a><br><a href="wego.html" class="more-link">看薇閣專班完整介紹 →</a></div>
-          <a class="cbtn" href="#contact" data-course="薇閣專班">預約這堂試聽 →</a>
-        </div>
-      </div>
-      <div class="course c2" data-cat="wego">
-        <div class="course-top" style="background:linear-gradient(135deg,#A84E2A,#C8643B)">
-          <span class="gbadge" style="color:#A84E2A">九年級</span>
-          <div class="lv">GRADE 9 DIRECT</div>
-          <h3 class="serif">薇閣九年級直升班</h3>
-        </div>
-        <div class="course-body">
-          <div class="fit"><b>適合：</b>直升薇閣高中、想提早接上高一課程的九年級生</div>
-          <p>薇閣九下就開始上高一的課，物化拆科加深、數學難度大躍進。先把節奏穩住，高一才不吃力。</p>
-          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>化學</b></td><td>週六 13:00～15:30</td></tr><tr><td><b>物理</b></td><td>週六 15:30～18:00</td></tr><tr><td><b>國文</b></td><td>週日 9:00～12:00</td></tr><tr><td><b>數學</b></td><td>週日 13:00～16:00</td></tr></tbody></table>
-          <ul><li>專屬進度，緊扣薇閣校內課程</li><li>段考前另加開社會科複習</li><li>群組解題，卡關立即線上解答</li></ul>
-          <div class="gold">九下先接上高一，開學不手忙腳亂</div>
-          <div class="course-meta">1/23（六）正式開課・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
-          <a class="cbtn" href="#contact" data-course="九年級直升班">預約這堂試聽 →</a>
-        </div>
-      </div>
-      <div class="course c2" data-cat="pub">
-        <div class="course-top" style="background:linear-gradient(135deg,#7A3B1E,#A84E2A)">
-          <span class="gbadge" style="color:#7A3B1E">九年級</span>
-          <div class="lv">CAP SPRINT</div>
-          <h3 class="serif">會考衝刺菁英班</h3>
-        </div>
-        <div class="course-body">
-          <div class="fit"><b>適合：</b>準備國中教育會考的九年級生</div>
-          <p>最後衝刺，國、英、數、自、社五科一起總複習。重點統整加上歷屆會考題實戰，把會分的題目全部拿到。</p>
-          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>英文</b></td><td>週六 13:00～15:30</td></tr><tr><td><b>國文</b></td><td>週六 15:30～18:00</td></tr><tr><td><b>社會</b></td><td>週六 18:30～21:30</td></tr><tr><td><b>數學</b></td><td>週日 9:00～12:00</td></tr><tr><td><b>自然</b></td><td>週日 13:00～16:00</td></tr></tbody></table>
-          <ul><li>五科總複習，重點一次統整</li><li>歷屆會考題實戰演練</li><li>作業群組隨時問，成績回報家長</li></ul>
-          <div class="gold">最後一哩路，五科一起衝，目標會考 A++</div>
-          <div class="course-meta">1/23（六）開課・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
-          <a class="cbtn" href="#contact" data-course="會考衝刺菁英班">預約這堂試聽 →</a>
-        </div>
-      </div>
-      <div class="course c2" data-cat="pub">
-        <div class="course-top" style="background:linear-gradient(135deg,#233B6E,#2F4A7E)">
-          <span class="gbadge" style="color:#2F4A7E">高一</span>
-          <div class="lv">PUBLIC SHS 1</div>
-          <h3 class="serif">公立高一菁英班</h3>
-        </div>
-        <div class="course-body">
-          <div class="fit"><b>適合：</b>公立高中一年級學生</div>
-          <p>高中數學、英文難度一下子拉高。跟著學校進度，觀念講清楚、題目練到熟，高一就把基礎打穩。</p>
-          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週二 18:30～21:30</td></tr><tr><td><b>英文</b></td><td>週日 9:30～12:00</td></tr></tbody></table>
-          <ul><li>跟著學校進度上課，段考前加強複習</li><li>作業群組隨時問</li><li>三位主任領軍，小班制</li></ul>
-          <div class="gold">高一打穩基礎，學測不慌</div>
-          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
-          <a class="cbtn" href="#contact" data-course="公立高一菁英班">預約這堂試聽 →</a>
-        </div>
-      </div>
-      <div class="course c2" data-cat="wego">
-        <div class="course-top" style="background:linear-gradient(135deg,#C8643B,#D9824F)">
-          <span class="gbadge" style="color:#C8643B">高一</span>
-          <div class="lv">WEGO SHS 1</div>
-          <h3 class="serif">薇閣高一</h3>
-        </div>
-        <div class="course-body">
-          <div class="fit"><b>適合：</b>薇閣高中一年級學生</div>
-          <p>高一課程科目多、份量重。數學、物理、化學、英文、國文跟著薇閣進度，段考前重點衝刺。</p>
-          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週日 9:00～12:00</td></tr><tr><td><b>化學</b></td><td>週日 13:00～15:00</td></tr><tr><td><b>物理</b></td><td>週日 15:00～17:00</td></tr><tr><td><b>英文</b></td><td>週四 19:00～21:30</td></tr><tr><td><b>國文</b></td><td>週六 19:00～21:30</td></tr></tbody></table>
-          <ul><li>進度跟著薇閣走，照薇閣段考出題方式複習</li><li>段考前加開考前衝刺班（含社會、地科）</li><li>班級群組，寫作業卡住隨時問</li></ul>
-          <div class="gold">高一跟上薇閣節奏，高中三年穩穩走</div>
-          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a><br><a href="wego.html" class="more-link">看薇閣專班完整介紹 →</a></div>
-          <a class="cbtn" href="#contact" data-course="薇閣專班">預約這堂試聽 →</a>
-        </div>
-      </div>
-      <div class="course c2" data-cat="wego">
-        <div class="course-top" style="background:linear-gradient(135deg,#C8643B,#D9824F)">
-          <span class="gbadge" style="color:#C8643B">高二</span>
-          <div class="lv">WEGO SHS 2</div>
-          <h3 class="serif">薇閣高二</h3>
-        </div>
-        <div class="course-body">
-          <div class="fit"><b>適合：</b>薇閣高中二年級學生</div>
-          <p>數學、物理、化學進入高中最難的範圍，觀念加深、題型變多，一步一步帶到能獨立解題。</p>
-          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週六 9:00～12:00</td></tr><tr><td><b>物理</b></td><td>週六 13:00～15:30</td></tr><tr><td><b>化學</b></td><td>週六 15:30～18:00</td></tr></tbody></table>
-          <ul><li>進度跟著薇閣走，照薇閣段考出題方式複習</li><li>段考前加開考前衝刺班（含社會、地科）</li><li>班級群組，寫作業卡住隨時問</li></ul>
-          <div class="gold">高二把數理拉上來，學測、分科都有底氣</div>
-          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a><br><a href="wego.html" class="more-link">看薇閣專班完整介紹 →</a></div>
-          <a class="cbtn" href="#contact" data-course="薇閣專班">預約這堂試聽 →</a>
-        </div>
-      </div>
+    <div class="centry">
+      <a href="wego.html" style="background:linear-gradient(135deg,#C8643B,#D9824F)"><small>WEGO</small><b class="serif">薇閣專班</b><span>七年級到高二，跟著薇閣進度走</span><em>看課表與榮譽榜 →</em></a>
+      <a href="talent.html" style="background:linear-gradient(135deg,#5B3E94,#7A5BB3)"><small>TALENT</small><b class="serif">達人專班</b><span>達人女中七、八年級</span><em>看課表與榮譽榜 →</em></a>
+      <a href="private-school.html" style="background:linear-gradient(135deg,#7E9A7A,#97B293)"><small>PRIVATE SCHOOL PREP</small><b class="serif">升私中</b><span>小五、小六準備私中入學考</span><em>看課表與課程 →</em></a>
+      <a href="public-school.html" style="background:linear-gradient(135deg,#2F4A7E,#3E5A94)"><small>PUBLIC SCHOOL</small><b class="serif">公立國高中</b><span>公立國七到高一、會考衝刺</span><em>看課表與課程 →</em></a>
     </div>
     <div class="courses mini" style="margin-top:24px;grid-template-columns:1fr 1fr 1fr">
       <div class="course c2" style="background:var(--paper)">
@@ -1016,7 +798,7 @@ br.m{display:none}
     <div class="honor">
       <div class="when">115-1 薇閣第一次段考</div>
       <h3>國中榮譽榜：九年級 3 位校排前 10</h3>
-      <p class="sub">東立孩子再一次向前邁進，恭喜！點圖可放大查看。</p>
+      <p class="sub">東立孩子再一次向前邁進，恭喜！點圖可放大查看。<a href="wego.html" style="color:var(--terra);text-decoration:underline">看薇閣專班介紹 →</a></p>
       <div class="hposters">
         <a href="assets/results/wego-115-1-1-rank.jpg" target="_blank" rel="noopener"><img src="assets/results/wego-115-1-1-rank.jpg" alt="115-1 薇閣第一次段考國中榮譽榜：校排榜前 100 名" loading="lazy" width="1302" height="1846"><span>校排前 100 名</span></a>
         <a href="assets/results/wego-115-1-1-subjects.jpg" target="_blank" rel="noopener"><img src="assets/results/wego-115-1-1-subjects.jpg" alt="115-1 薇閣第一次段考國中榮譽榜：國文、英文、數學、自然科高分名單" loading="lazy" width="1302" height="1846"><span>國英數・自然</span></a>
@@ -1307,9 +1089,8 @@ function goHash(){const h=decodeURIComponent(location.hash.slice(1));
   showTab(t);
   if(el===t||el===t.querySelector('section,.hero')){window.scrollTo(0,0);}else{requestAnimationFrame(()=>el.scrollIntoView());}}
 window.addEventListener('hashchange',goHash);goHash();
-(function(){const tabs=[...document.querySelectorAll('button.ctab')],cards=[...document.querySelectorAll('#cgrid .course')];
-function pick(c){tabs.forEach(t=>{const on=t.dataset.cat===c;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});cards.forEach(k=>k.hidden=k.dataset.cat!==c);}
-tabs.forEach(t=>t.addEventListener('click',()=>pick(t.dataset.cat)));pick('wego');})();
+// 從課程分頁按「預約這堂試聽」過來時（?course=課程名），自動勾選該課程
+(function(){const v=new URLSearchParams(location.search).get('course');if(v)document.querySelectorAll('input[name=course]').forEach(c=>{if(c.value===v)c.checked=true;});})();
 document.querySelectorAll('.cbtn[data-course]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.course;document.querySelectorAll('input[name=course]').forEach(c=>{if(c.value===v)c.checked=true;});}));
 // 預約表單：資料一律送到 Google Apps Script（存試算表＋LINE 通知主任）；手機另外跳到東立 LINE 官方帳號並帶入內容
 const FORM_URL='https://script.google.com/macros/s/AKfycbzC2m_FgT21Q3kM0uDL1si3JTm3VlGmuokng098VfTC3uSc2VdG2mSz22_jt7shB4ngxQ/exec';// ← 部署 Apps Script 後，把網頁應用程式網址貼在這裡

@@ -44,10 +44,6 @@ main ul,main ol{padding-left:1.3em}
 main li{margin:4px 0}
 main li::marker{color:var(--terra)}
 .meta{font-size:14px;color:var(--ink2)}
-.hon{width:100%;border-collapse:collapse;font-size:15px}
-.hon th,.hon td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
-.hon th{color:var(--terra);font-weight:700;font-size:13px;letter-spacing:.1em}
-.hon tr:nth-child(2) td,.hon tr:nth-child(3) td,.hon tr:nth-child(4) td{font-weight:700}
 .meta b{color:var(--ink)}
 article.post{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:34px 32px;margin:18px 0}
 article.post .cat{color:var(--terra);font-weight:700;font-size:13px;letter-spacing:.15em}
@@ -56,6 +52,29 @@ article.post .date{font-size:13px;color:var(--muted);margin-bottom:18px}
 article.post h2{font-size:21px;margin:26px 0 8px}
 article.post p{margin:10px 0}
 article.post a{color:var(--terra);text-decoration:underline}
+.posters{display:grid;gap:14px;margin:14px 0 6px}
+.posters.n1{max-width:640px;margin:14px auto 6px}
+.posters.n3{grid-template-columns:repeat(3,1fr)}
+.posters img{display:block;width:100%;height:auto;border-radius:12px}
+.posters span{display:block;text-align:center;font-weight:700;font-size:14px;color:var(--terra);margin-top:6px}
+main section.cwrap{background:none;border:0;padding:8px 0}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.course{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.course-top{padding:24px 24px 18px;color:#fff}
+.course-top .lv{font-size:13px;opacity:.9;letter-spacing:.1em}
+.course-top h3{font-family:"Noto Serif TC",serif;font-size:23px;line-height:1.4}
+.gbadge{display:inline-block;background:#fff;font-weight:900;font-size:14px;padding:3px 14px;border-radius:999px;margin-bottom:8px;letter-spacing:.08em}
+.course-body{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column;font-size:15px}
+.course-body p{color:var(--ink2);margin-bottom:12px}
+.course-body ul{margin-bottom:14px;flex:1}
+.course-meta{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+.linetxt{color:#06A04A;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.fit{font-size:14px;color:var(--terra-d);background:var(--sand);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.gold{background:#FDF3DC;color:#8A5A12;font-weight:700;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.6}
+.cbtn{margin-top:14px;align-self:flex-start;background:var(--terra);color:#fff;padding:9px 20px;border-radius:999px;font-size:14px;font-weight:700}
+.sched{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sched th{background:var(--sand);color:var(--terra-d);text-align:left;padding:7px 10px;font-size:13px}
+.sched td{padding:8px 10px;border-top:1px solid var(--line)}
 .cta{background:var(--sand);border-radius:var(--r);padding:28px;text-align:center;margin:26px 0}
 .cta h2{font-size:22px}
 .cta p{color:var(--ink2);margin:6px 0 16px}
@@ -74,7 +93,7 @@ footer a{color:#fff;text-decoration:underline}
 .fabs{position:fixed;right:18px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:12px}
 .fab{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(60,40,20,.45);color:#fff;font-weight:700;font-size:13px}
 .fab-tel{background:var(--terra)}.fab-line{background:#06C755}.fab-book{background:var(--sage)}
-@media (max-width:760px){.nav nav{display:none}.hero h1{font-size:26px}.hero{padding:26px 22px}main section,article.post{padding:22px 20px}article.post h1{font-size:24px}.fab{width:46px;height:46px}}
+@media (max-width:760px){.courses{grid-template-columns:1fr}.posters.n3{grid-template-columns:1fr 1fr}.posters.n3 a:first-child{grid-column:1/-1}.nav nav{display:none}.hero h1{font-size:26px}.hero{padding:26px 22px}main section,article.post{padding:22px 20px}article.post h1{font-size:24px}.fab{width:46px;height:46px}}
 </style>
 <script type="application/ld+json">
 {
@@ -210,11 +229,61 @@ footer a{color:#fff;text-decoration:underline}
 <div class="crumb"><a href="index.html">首頁</a> › <a href="index.html#courses">課程介紹</a> › 小六升私中課程</div>
 <div class="hero" style="background:linear-gradient(135deg,#7E9A7A,#97B293)"><div class="lv">PRIVATE SCHOOL PREP</div><h1>小六升私中課程</h1><p>小五、小六準備考私中，像是薇閣、延平、達人、東山、華興的入學考。私中考題範圍廣、題型靈活，孩子需要有系統地理解和應用。週六上正課，週二數學輔導、週四國文輔導（17:00～19:00），一步一步累積實力。</p></div>
 <main>
+<section class="cwrap"><h2>各年級課程與上課時間</h2><div class="courses">
+      <div class="course c2">
+        <div class="course-top" style="background:linear-gradient(135deg,#B8862F,#E0A94A)">
+          <span class="gbadge" style="color:#B8862F">小五</span>
+          <div class="lv">MATH 5</div>
+          <h3 class="serif">小五數學</h3>
+        </div>
+        <div class="course-body">
+          <div class="fit"><b>適合：</b>想把高年級數學學紮實、提早準備私中的小五生</div>
+          <p>把小五的數學觀念一個一個整理清楚，練習讀題、畫圖，計算又快又準。</p>
+          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週六 9:00～11:30</td></tr></tbody></table>
+          <ul><li>觀念建立：每個單元都講到真的懂</li><li>計算基礎：把粗心的地方練到穩</li><li>應用題：學會讀題、畫圖找方法</li></ul>
+          <div class="gold">小五把數學底子打穩，小六才有力氣衝私中</div>
+          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
+          <a class="cbtn" href="index.html?course=%E5%B0%8F%E4%BA%94%E6%95%B8%E5%AD%B8#contact">預約這堂試聽 →</a>
+        </div>
+      </div>
+      <div class="course c2">
+        <div class="course-top" style="background:linear-gradient(135deg,#5E7A5A,#7E9A7A)">
+          <span class="gbadge" style="color:#5E7A5A">小五</span>
+          <div class="lv">CHINESE 5</div>
+          <h3 class="serif">小五升私中國文（超前部署）</h3>
+        </div>
+        <div class="course-body">
+          <div class="fit"><b>適合：</b>想提早準備私中國文、加強閱讀的小五生</div>
+          <p>私中國文考的是閱讀和累積，越早開始越輕鬆。小五先把閱讀理解和國學常識練起來。</p>
+          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>國文</b></td><td>週六 13:00～15:30</td></tr></tbody></table>
+          <ul><li>閱讀理解：長文章也讀得懂、抓得到重點</li><li>國學常識：私中常考的字詞、成語、文化常識</li><li>題型練習：熟悉私中國文的出題方式</li></ul>
+          <div class="gold">國文要慢慢累積，小五開始剛剛好</div>
+          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
+          <a class="cbtn" href="index.html?course=%E5%B0%8F%E4%BA%94%E5%8D%87%E7%A7%81%E4%B8%AD%E5%9C%8B%E6%96%87#contact">預約這堂試聽 →</a>
+        </div>
+      </div>
+      <div class="course c2">
+        <div class="course-top" style="background:linear-gradient(135deg,#7E9A7A,#97B293)">
+          <span class="gbadge" style="color:#7E9A7A">小六</span>
+          <div class="lv">PRIVATE SCHOOL PREP</div>
+          <h3 class="serif">小六升私中課程</h3>
+        </div>
+        <div class="course-body">
+          <div class="fit"><b>適合：</b>目標薇閣、延平、達人、東山、華興等私中的小六生</div>
+          <p>最後一年，國文、數學一起衝刺。週六上正課，平日再加數學、國文輔導，搭配模擬測驗看清楚落點。</p>
+          <table class="sched"><thead><tr><th>科目</th><th>上課時間</th></tr></thead><tbody><tr><td><b>數學</b></td><td>週六 9:00～11:30</td></tr><tr><td><b>國文</b></td><td>週六 13:00～15:30</td></tr><tr><td><b>數學輔導</b></td><td>週二 17:00～19:00</td></tr><tr><td><b>國文輔導</b></td><td>週四 17:00～19:00</td></tr></tbody></table>
+          <ul><li>數學：整理常考題型，看出題目從哪裡下手</li><li>國文：閱讀理解、國學常識</li><li>升私中模擬測驗，附個人成績報告書</li></ul>
+          <div class="gold">最後一年，國數練到考場水準</div>
+          <div class="course-meta">115 學年度下學期・學費與試聽：<a href="https://lin.ee/MQ1MJJx" class="linetxt">加入官方 LINE 帳號詢問</a></div>
+          <a class="cbtn" href="index.html?course=%E5%B0%8F%E5%85%AD%E5%8D%87%E7%A7%81%E4%B8%AD%E8%AA%B2%E7%A8%8B#contact">預約這堂試聽 →</a>
+        </div>
+      </div>
+</div></section>
 <section><h2>三科怎麼準備</h2><ul><li>數學：系統整理常考題型，練習看出題目從哪裡下手</li><li>國文：加強閱讀理解和國學常識，提升素養</li><li>英文：私中常考的單字、文法，打好基礎</li></ul></section>
 <section><h2>升私中模擬測驗</h2><p>照私中入學考的題型、難度和作答時間出題，考完當天就檢討。每位孩子都會拿到一份個人成績報告書，清楚看到落點和下一步要加強的地方。</p><p>每場 09:00～15:10（含試題檢討），在東立班本部。班外生單場 800 元（含午餐），東立班內生享優惠價。</p></section>
 <section><h2>寒假七天特訓班</h2><p>考前最完整的一段時間，連續七天進入考場節奏：上午、下午分別寫國文、數學、英文，寫完馬上檢討，最後統整當天重點。私中上榜，東立頒發獎學金 3,000 元。</p></section>
 <section><h2>上課地點</h2><p>臺北市內湖區文德路240號2樓（霸味薑母鴨內湖旗艦店樓上）</p><ul><li>捷運文湖線文德站：約 450 公尺</li><li>內湖國中：約 290 公尺</li></ul><p class="meta"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ0X_N7lmrQjQRIAj0uYxi5Dg" style="color:var(--terra);text-decoration:underline">在 Google 地圖開啟 →</a></p></section>
-<section><h2>招收對象與上課時間</h2><p class="meta"><b>招收：</b>小五、小六<br><b>上課時間、費用：</b>歡迎<a href="https://lin.ee/MQ1MJJx" style="color:var(--terra);text-decoration:underline">加入東立 LINE 官方帳號</a>詢問，或來電 02-2627-1757</p></section>
+<section><h2>招收對象</h2><p class="meta"><b>招收：</b>小五、小六<br><b>學費與試聽：</b>歡迎<a href="https://lin.ee/MQ1MJJx" style="color:var(--terra);text-decoration:underline">加入東立 LINE 官方帳號</a>詢問，或來電 02-2627-1757</p></section>
 </main>
 <div class="cta"><h2>想了解更多，或帶孩子來試聽？</h2><p>上課時間、費用和班級安排，歡迎直接詢問主任。</p>
 <div class="row"><a class="b1" href="index.html#contact">預約試聽</a><a class="b2" href="https://lin.ee/MQ1MJJx" target="_blank" rel="noopener">LINE 詢問</a><a class="b3" href="tel:0226271757">撥打 02-2627-1757</a></div></div>
