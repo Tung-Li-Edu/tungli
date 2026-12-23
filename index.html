@@ -149,6 +149,25 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,246,238,.92);backdro
 .unis b{font-family:"Noto Serif TC",serif;font-size:16px}
 .unis span{color:var(--terra);font-weight:700;font-family:"Noto Serif TC",serif;font-size:20px}
 .unis .wide{grid-column:1/-1}
+.honor{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:32px;margin-bottom:28px}
+.honor .when{font-size:13px;color:var(--terra);font-weight:700;letter-spacing:.1em}
+.honor h3{font-family:"Noto Serif TC",serif;font-size:26px;line-height:1.45;margin:4px 0 6px}
+.honor .sub{color:var(--ink2);margin-bottom:18px}
+.htop{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.htop div{background:#FBE3D6;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column}
+.htop small{font-size:12px;color:var(--terra-d);font-weight:700}
+.htop b{font-family:"Noto Serif TC",serif;font-size:22px}
+.htop strong{font-family:"Noto Serif TC",serif;font-size:24px;color:var(--terra);line-height:1.4}
+.htop span{font-size:13px;color:var(--ink2)}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hgrp h4{font-family:"Noto Serif TC",serif;font-size:17px;border-bottom:2px solid var(--terra);padding-bottom:6px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hgrp h4 small{font-family:"Noto Sans TC",sans-serif;font-size:12px;color:var(--muted);font-weight:500}
+.hgrp ul{list-style:none;padding:0;margin:0}
+.hgrp li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.hgrp li span{color:var(--terra);font-weight:700;text-align:right}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.honor{padding:22px 20px}.honor h3{font-size:22px}.htop,.hgrid{grid-template-columns:1fr}.htop{gap:10px}.htop div{display:grid;grid-template-columns:1fr auto;padding:12px 16px;align-items:baseline}.htop small{display:none}.htop span{grid-column:1/-1}.hgrp ul{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.hgrp.one ul{grid-template-columns:1fr}.hgrp li{font-size:14px}}
+@media(min-width:901px){.rboard .rmore{grid-column:span 2}}
 .zoom{position:fixed;inset:0;z-index:120;background:rgba(20,14,10,.85);display:none;overflow:auto;padding:20px;cursor:zoom-out}
 .zoom.open{display:block}
 .zoom img{display:block;max-width:900px;width:100%;margin:0 auto;border-radius:10px}
@@ -1004,8 +1023,25 @@ br.m{display:none}
         <p style="font-size:13px;color:var(--muted);margin-top:14px">點榜單圖片可放大查看・<a href="talent.html" style="color:var(--terra);text-decoration:underline">看達人專班介紹 →</a></p>
       </div>
     </div>
+    <div class="honor">
+      <div class="when">115-1 第一次段考榮譽榜</div>
+      <h3>薇閣 19 位校排前 100，九年級 3 位進前 10</h3>
+      <p class="sub">孩子們這次很拚，恭喜每一位上榜的同學！</p>
+      <div class="htop">
+        <div><small>薇閣九年級</small><b>李○庭</b><strong>校排第 1 名</strong><span>平均 96.6・理化、生物 100 分</span></div>
+        <div><small>薇閣九年級</small><b>蕭○甯</b><strong>校排第 4 名</strong><span>班排第 1・平均 94.9</span></div>
+        <div><small>薇閣九年級</small><b>王○程</b><strong>校排第 8 名</strong><span>平均 94.7・數學、理化 100 分</span></div>
+      </div>
+      <div class="hgrid">
+        <div class="hgrp"><h4>薇閣九年級<small>7 位校排前 100</small></h4><ul><li><b>李○庭</b><span>校排 1</span></li><li><b>蕭○甯</b><span>校排 4</span></li><li><b>王○程</b><span>校排 8</span></li><li><b>張○嘉</b><span>校排 14</span></li><li><b>曾○傑</b><span>校排 62</span></li><li><b>譚○榮</b><span>校排 64</span></li><li><b>簡○彤</b><span>校排 87</span></li></ul></div>
+        <div class="hgrp"><h4>薇閣八年級<small>6 位校排前 100</small></h4><ul><li><b>黃○睿</b><span>校排 54</span></li><li><b>林○妡</b><span>校排 70</span></li><li><b>曾○芳</b><span>校排 83</span></li><li><b>譚○陞</b><span>校排 90</span></li><li><b>周○宸</b><span>校排 96</span></li><li><b>姚○菲</b><span>校排 100</span></li></ul></div>
+        <div class="hgrp"><h4>薇閣高一<small>6 位校排前 100</small></h4><ul><li><b>周○安</b><span>校排 26</span></li><li><b>施○豪</b><span>校排 34</span></li><li><b>張○宸</b><span>校排 48</span></li><li><b>郭○麟</b><span>校排 51</span></li><li><b>陳○宇</b><span>校排 90</span></li><li><b>林○彤</b><span>校排 97</span></li></ul></div>
+        <div class="hgrp"><h4>薇閣高三<small>5 位類組排名前 40</small></h4><ul><li><b>許○禾</b><span>一類組 11</span></li><li><b>陳○誼</b><span>一類組 13</span></li><li><b>戴○愷</b><span>一類組 14</span></li><li><b>戴○毅</b><span>一類組 17</span></li><li><b>張○勤</b><span>三類組 38</span></li></ul></div>
+        <div class="hgrp"><h4>達人八年級<small>班排前 2</small></h4><ul><li><b>范○葳</b><span>班排 1</span></li><li><b>傅○晴</b><span>班排 2</span></li></ul></div>
+        <div class="hgrp one"><h4>公立八年級<small>內湖・三民・木柵</small></h4><ul><li><b>羅○惟</b><span>內湖・班排 2・數學 100 分</span></li><li><b>李○展</b><span>三民・班排 4</span></li><li><b>楊○毅</b><span>三民・班排 4</span></li><li><b>費○橋</b><span>木柵・班排 5</span></li></ul></div>
+      </div>
+    </div>
     <div class="rboard">
-      <div class="rcard"><div class="when">115-1 薇閣第一次段考</div><h4>九年級 3 位校排前 10</h4><div class="big">3 位</div><p>孩子們這次很拚，恭喜！</p></div>
       <div class="rcard"><div class="when">115 年九年級第一次模擬考</div><h4>20 位同學達 28 級分以上</h4><div class="bars">
         <div><span style="width:34px">國文</span><i style="width:131px"></i>93.8%</div>
         <div><span style="width:34px">社會</span><i style="width:128px"></i>91.3%</div>
