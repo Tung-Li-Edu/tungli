@@ -104,6 +104,9 @@ COURSES = [
         title="達人專班｜內湖東立文理補習班・達人女中數學理化英文",
         desc="東立達人專班：給達人女中七、八年級學生。七年級數學週二 18:00～21:00；八年級數學週三、理化週四 18:00～21:00，英文週六 19:00～21:30。跟著學校進度，段考前加強複習，三位主任領軍。",
         lead="給達人女中的國中生。平日晚上上課，跟著學校進度，段考前加強複習。三位主任領軍，小班制照顧每一個孩子。",
+        honor=dict(h="115-1 第二次段考榮譽榜", img="assets/results/talent-115-1-2.jpg",
+                   alt="115-1 第二次段考 達人中學榮譽榜：三位同學班排前四，數學、理化最高 91、92 分",
+                   p="三位同學班排前四，數學 91 分、理化 92 分都是班上最高，恭喜！"),
         sections=[
             ("七年級上課時間", "ul", [
                 "數學：週二 18:00～21:00",
@@ -403,6 +406,11 @@ def build():
     for c in COURSES:
         path = c["slug"] + ".html"
         secs = ""
+        if c.get("honor"):   # 榮譽榜圖片，放在課程頁最上面
+            o = c["honor"]
+            secs += (f'<section><h2>{o["h"]}</h2><p>{o["p"]}</p><a href="{o["img"]}" target="_blank" rel="noopener">'
+                     f'<img src="{o["img"]}" alt="{o["alt"]}" width="1080" height="1080" style="display:block;width:100%;max-width:640px;height:auto;margin:14px auto 0;border-radius:14px"></a>'
+                     f'<p class="meta" style="text-align:center">點圖可放大查看</p></section>\n')
         for h, kind, items in c["sections"]:
             if kind == "ul":
                 inner = "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
