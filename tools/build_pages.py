@@ -63,11 +63,15 @@ COURSES = [
         desc="東立薇閣專班：給薇閣國中、高中學生，進度跟著學校走，照薇閣段考出題方式複習。國中數學、理化、社會，高中數學、物理、化學，九年級直升與段考考前衝刺班。",
         lead="給薇閣國中、高中的學生。進度跟著學校走，複習照薇閣段考的出題方式準備。達人中學另有<a href=\"talent.html\" style=\"color:#fff;text-decoration:underline\">達人專班</a>。",
         cards="wego",
-        honor=dict(h="115-1 薇閣第一次段考榮譽榜",
+        honor=[dict(h="115-1 薇閣第二次段考榮譽榜",
+                   imgs=[("assets/results/wego-115-1-2-junior.jpg", 1302, 1844, "115-1 薇閣第二次段考國中榮譽榜：校排第 4 名，單科滿分 3 位", "國中榮譽榜"),
+                         ("assets/results/wego-115-1-2-senior.jpg", 1302, 1844, "115-1 薇閣第二次段考高中榮譽榜：高一校排第 15 名，物理兩位滿分", "高中榮譽榜")],
+                   p="國中<b>校排第 4 名</b>、高中<b>校排第 15 名</b>，單科滿分 100 分<b>高達 5 位</b>，恭喜！"),
+               dict(h="115-1 薇閣第一次段考榮譽榜",
                    imgs=[("assets/results/wego-115-1-1-rank.jpg", 1302, 1846, "115-1 薇閣第一次段考國中榮譽榜：校排榜前 100 名", "校排前 100 名"),
                          ("assets/results/wego-115-1-1-subjects.jpg", 1302, 1846, "115-1 薇閣第一次段考國中榮譽榜：國文、英文、數學、自然科高分名單", "國英數・自然"),
                          ("assets/results/wego-115-1-1-social.jpg", 1302, 1846, "115-1 薇閣第一次段考國中榮譽榜：社會科高分名單", "社會科")],
-                   p="<b>13 位同學校排前 100 名</b>，其中九年級 <b>3 位校排前 10</b>，恭喜！"),
+                   p="<b>13 位同學校排前 100 名</b>，其中九年級 <b>3 位校排前 10</b>，恭喜！")],
         sections=[
             ("上課內容", "ul", [
                 "國中數學、理化、社會段考複習",
@@ -309,6 +313,7 @@ article.post p{margin:10px 0}
 article.post a{color:var(--terra);text-decoration:underline}
 .posters{display:grid;gap:14px;margin:14px 0 6px}
 .posters.n1{max-width:640px;margin:14px auto 6px}
+.posters.n2{grid-template-columns:1fr 1fr}
 .posters.n3{grid-template-columns:repeat(3,1fr)}
 .posters img{display:block;width:100%;height:auto;border-radius:12px}
 .posters span{display:block;text-align:center;font-weight:700;font-size:14px;color:var(--terra);margin-top:6px}
@@ -348,7 +353,7 @@ footer a{color:#fff;text-decoration:underline}
 .fabs{position:fixed;right:18px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:12px}
 .fab{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(60,40,20,.45);color:#fff;font-weight:700;font-size:13px}
 .fab-tel{background:var(--terra)}.fab-line{background:#06C755}.fab-book{background:var(--sage)}
-@media (max-width:760px){.courses{grid-template-columns:1fr}.posters.n3{grid-template-columns:1fr 1fr}.posters.n3 a:first-child{grid-column:1/-1}.nav nav{display:none}.hero h1{font-size:26px}.hero{padding:26px 22px}main section,article.post{padding:22px 20px}article.post h1{font-size:24px}.fab{width:46px;height:46px}}
+@media (max-width:760px){.posters.n2{grid-template-columns:1fr}.courses{grid-template-columns:1fr}.posters.n3{grid-template-columns:1fr 1fr}.posters.n3 a:first-child{grid-column:1/-1}.nav nav{display:none}.hero h1{font-size:26px}.hero{padding:26px 22px}main section,article.post{padding:22px 20px}article.post h1{font-size:24px}.fab{width:46px;height:46px}}
 """
 
 FABS = f"""<div class="fabs">
@@ -428,8 +433,8 @@ def build():
     for c in COURSES:
         path = c["slug"] + ".html"
         secs = ""
-        if c.get("honor"):   # 榮譽榜圖片，放在課程頁最上面
-            o = c["honor"]
+        hs = c.get("honor") or []
+        for o in (hs if isinstance(hs, list) else [hs]):   # 榮譽榜圖片，放在課程頁最上面
             figs = "".join(f'<a href="{src}" target="_blank" rel="noopener"><img src="{src}" alt="{alt}" width="{w}" height="{ht}">' + (f"<span>{cap}</span>" if cap else "") + "</a>" for src, w, ht, alt, cap in o["imgs"])
             secs += f'<section><h2>{o["h"]}</h2><p>{o["p"]}</p><div class="posters n{len(o["imgs"])}">{figs}</div><p class="meta" style="text-align:center">點圖可放大查看</p></section>\n'
         if c.get("cards"):   # 各年級課程卡片（上課時間、預約試聽），內容在 tools/cards/*.html

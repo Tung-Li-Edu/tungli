@@ -154,9 +154,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,246,238,.92);backdro
 .honor h3{font-family:"Noto Serif TC",serif;font-size:26px;line-height:1.45;margin:4px 0 6px}
 .honor .sub{color:var(--ink2);margin-bottom:18px}
 .hposters{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hposters.two{grid-template-columns:1fr 1fr;max-width:760px;margin:0 auto}
 .hposters img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 14px 30px -18px rgba(120,40,20,.5)}
 .hposters span{display:block;text-align:center;font-weight:700;font-size:14px;color:var(--terra);margin-top:8px}
-@media(max-width:640px){.honor{padding:22px 20px}.honor h3{font-size:22px}.hposters{grid-template-columns:1fr 1fr;gap:14px}.hposters a:first-child{grid-column:1/-1}}
+@media(max-width:640px){.honor{padding:22px 20px}.honor h3{font-size:22px}.hposters{grid-template-columns:1fr 1fr;gap:14px}.hposters:not(.two) a:first-child{grid-column:1/-1}.hposters.two{grid-template-columns:1fr}}
 @media(min-width:901px){.rboard .rmore{grid-column:span 2}}
 .zoom{position:fixed;inset:0;z-index:120;background:rgba(20,14,10,.85);display:none;overflow:auto;padding:20px;cursor:zoom-out}
 .zoom.open{display:block}
@@ -778,6 +779,15 @@ br.m{display:none}
           <div><b>中央大學</b><span>1 位</span></div>
         </div>
         <p style="font-size:13px;color:var(--muted);margin-top:14px">點榜單圖片可放大查看・篇幅有限，更多內容請洽東立</p>
+      </div>
+    </div>
+    <div class="honor">
+      <div class="when">115-1 薇閣第二次段考</div>
+      <h3>國中校排第 4、高中校排第 15，單科滿分 5 位</h3>
+      <p class="sub">每一份高分，都是平時扎實累積，恭喜！點圖可放大查看。<a href="wego.html" style="color:var(--terra);text-decoration:underline">看薇閣專班介紹 →</a></p>
+      <div class="hposters two">
+        <a href="assets/results/wego-115-1-2-junior.jpg" target="_blank" rel="noopener"><img src="assets/results/wego-115-1-2-junior.jpg" alt="115-1 薇閣第二次段考國中榮譽榜：校排第 4 名，單科滿分 3 位" loading="lazy" width="1302" height="1844"><span>國中榮譽榜</span></a>
+        <a href="assets/results/wego-115-1-2-senior.jpg" target="_blank" rel="noopener"><img src="assets/results/wego-115-1-2-senior.jpg" alt="115-1 薇閣第二次段考高中榮譽榜：高一校排第 15 名，物理兩位滿分" loading="lazy" width="1302" height="1844"><span>高中榮譽榜</span></a>
       </div>
     </div>
     <div class="uni">
