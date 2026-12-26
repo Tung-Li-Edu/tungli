@@ -103,6 +103,7 @@ COURSES = [
         desc="東立達人專班：給達人中學七、八年級學生。七年級數學週二 18:00～21:00；八年級數學週三、理化週四 18:00～21:00，英文週六 19:00～21:30。跟著學校進度，段考前加強複習，三位主任領軍。",
         lead="給達人中學的國中生。平日晚上上課，跟著學校進度，段考前加強複習。三位主任領軍，小班制照顧每一個孩子。",
         cards="talent",
+        shout=("狂賀！達人中學", "傅○晴", "全校校排", "第 4 名"),   # 分頁最上方紅底喜報；不要時整行刪掉
         honor=dict(h="115-1 第二次段考榮譽榜",
                    imgs=[("assets/results/talent-115-1-2.jpg", 1080, 1080, "115-1 第二次段考 達人中學榮譽榜：三位同學班排前四，數學、理化最高 91、92 分", "")],
                    p="三位同學班排前四，數學 91 分、理化 92 分都是班上最高，恭喜！"),
@@ -292,6 +293,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,246,238,.95);backdro
 .nav .btn{background:var(--terra);color:#fff;padding:8px 18px;border-radius:999px;font-weight:500;font-size:15px}
 .crumb{font-size:13px;color:var(--muted);padding:22px 0 0}
 .crumb a{color:var(--terra)}
+.shout{margin:18px 0 0;border-radius:var(--r);padding:24px 28px;color:#fff;background:linear-gradient(135deg,#B3121D,#D9232E);border:3px solid #F6CF6B;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 26px;text-align:center;font-family:"Noto Serif TC",serif;font-weight:900}
+.shout small{font-size:20px;color:#FFE08A;letter-spacing:.08em}
+.shout b{font-size:42px;line-height:1.3;letter-spacing:.06em}
+.shout span{font-size:26px;white-space:nowrap}
+.shout em{font-style:normal;font-size:44px;color:#FFE08A;margin-left:10px}
+@media (max-width:760px){.shout{flex-direction:column;padding:20px 14px;gap:2px}.shout b{font-size:38px}.shout span{font-size:23px}.shout em{font-size:40px}}
 .hero{margin:18px 0 8px;border-radius:var(--r);padding:34px 30px;color:#fff}
 .hero .lv{font-size:13px;letter-spacing:.2em;opacity:.9}
 .hero h1{font-size:32px;line-height:1.35;margin:6px 0 10px}
@@ -448,8 +455,12 @@ def build():
         secs += f'<section><h2>上課地點</h2><p>{ADDRESS}（霸味薑母鴨內湖旗艦店樓上）</p><ul><li>捷運文湖線文德站：約 450 公尺</li><li>內湖國中：約 290 公尺</li></ul><p class="meta"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ0X_N7lmrQjQRIAj0uYxi5Dg" style="color:var(--terra);text-decoration:underline">在 Google 地圖開啟 →</a></p></section>\n'
         secs += f'<section><h2>{"招收對象" if c.get("cards") else "招收對象與上課時間"}</h2><p class="meta"><b>招收：</b>{c["audience"]}<br><b>{"學費與試聽" if c.get("cards") else "上課時間、費用"}：</b>歡迎<a href="{LINE}" style="color:var(--terra);text-decoration:underline">加入東立 LINE 官方帳號</a>詢問，或來電 {TEL}</p></section>'
         a, b = c["color"].split(",")
+        shout = ""
+        if c.get("shout"):
+            t, n, k, v = c["shout"]
+            shout = f'<div class="shout"><small>{t}</small><b>{n}</b><span>{k}<em>{v}</em></span></div>\n'
         body = f"""<div class="crumb"><a href="{{root}}index.html">首頁</a> › <a href="{{root}}index.html#courses">課程介紹</a> › {c['name']}</div>
-<div class="hero" style="background:linear-gradient(135deg,{a},{b})"><div class="lv">{c['en']}</div><h1>{c['name']}</h1><p>{c['lead']}</p></div>
+{shout}<div class="hero" style="background:linear-gradient(135deg,{a},{b})"><div class="lv">{c['en']}</div><h1>{c['name']}</h1><p>{c['lead']}</p></div>
 <main>
 {secs}
 </main>
